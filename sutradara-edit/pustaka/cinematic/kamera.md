@@ -68,7 +68,7 @@ Format: **Kapan** · **Kenapa** · **Cara** · **Hindari** · **Di mesin Kolase*
 
 ### 3.5 Dolly vs zoom
 - **Kapan**: dolly saat ingin masuk ke ruang; zoom saat ingin memperhatikan/menginterogasi. **Kenapa**: dolly mengubah parallax (imersif), zoom hanya membesarkan (datar, "mata kamera"). **Cara**: dolly = zoom kecil + beda `z` besar; crash zoom = 4–8 bingkai `outExpo` + bunyi hit. **Hindari**: crash zoom lebih dari 2× per video.
-- **Di mesin**: dolly = `'dorong-kuat'` dengan lapisan depan `z: 2–2.4` dan latar `z: .2`; zoom datar = semua lapisan `z` dekat 1, keyframe zoom cepat.
+- **Di mesin**: sejak Kolase 1.6 dolly sungguhan = kunci kamera **`maju`** (0 = diam, 0,5 = kamera maju separuh jarak ke bidang `z` 1): lapisan dekat membesar jauh lebih cepat daripada latar, lapisan yang dilewati kamera kabur lalu hilang (terbang menembus kolase). Mis. `kamera: [[0, { maju: .5 }], [1.6, { maju: 0 }, 'ae:5,100']]` = mulai dari dekat lensa lalu mundur. Zoom datar tetap `zoom`; dolly lama (`'dorong-kuat'` + beda `z`) masih jalan.
 
 ### 3.6 Dolly zoom (vertigo)
 - **Kapan**: kesadaran yang mengejutkan ("selama ini ternyata…"). **Kenapa**: subjek tetap, dunia menarik diri = pusing. **Cara**: subjek tetap ukuran, latar membesar/mengecil berlawanan 1–2 dtk. **Hindari**: lebih dari 1× per video.
@@ -103,10 +103,17 @@ Format: **Kapan** · **Kenapa** · **Cara** · **Hindari** · **Di mesin Kolase*
 
 ### 3.14 Rack focus di dalam adegan
 - **Kapan**: memindahkan perhatian dari benda depan ke belakang (atau sebaliknya) tanpa potong. **Kenapa**: penonton diarahkan dengan lembut. **Cara**: blur lapisan A 0 → 8–14 px, lapisan B 10 → 0 px, 0,4–0,7 dtk `inOutSine`, bersamaan. **Hindari**: kedua lapisan kabur di tengah terlalu lama (> 0,3 dtk).
-- **Di mesin**: `gerak: [[ 'L03.w2', { blur: 0 } ], [ 'L03.w2+0.5', { blur: 12 }, 'inOutSine' ]]` pada lapisan depan dan kebalikannya pada lapisan belakang.
+- **Di mesin**: sejak Kolase 1.6 cukup `fokus` di adegan (kedalaman bidang ala kamera AE): `fokus: { lapis: 'koran', kuat: 12, redup: .3 }` (lapisan lain kabur sebanding jaraknya dari bidang fokus, `redup` menggelapkannya seperti Tritone AE) atau tarik fokus `fokus: [[0, { z: .5, kuat: 16 }], ['L03.w2', { z: 1.4, kuat: 16 }, 'inOutCubic']]`. Cara lama per lapisan (`gerak` blur) tetap boleh.
 
 ### 3.15 Gerak kamera "3D" gabungan
-- **Kapan**: adegan hero/payoff. **Cara**: maks dua komponen yang bermakna: push + naik (crane yang mengungkap), push + roll kecil (ketegangan), pan + orbit semu (eksplorasi). **Di mesin**: keyframe `{ x, y, zoom, putar }` bersama + parallax `z`.
+- **Kapan**: adegan hero/payoff. **Cara**: maks dua komponen yang bermakna: push + naik (crane yang mengungkap), push + roll kecil (ketegangan), pan + orbit semu (eksplorasi). **Di mesin**: keyframe `{ x, y, zoom, putar, maju }` bersama + parallax `z`.
+
+### 3.16 Kamera bertumpuk (rantai null After Effects) — bedah tutorial Vane Motion, 1 Des 2026
+- **Kapan**: hampir semua adegan bergaya earn.edits/dokumenter sinematik. **Kenapa**: satu keyframe panjang terasa templat; dua–empat gerakan pendek yang **mulai sebelum yang lain selesai** terasa dioperasikan manusia, dan kamera tidak pernah benar-benar berhenti. **Cara** (nilai tutorial): kamera 50 mm, satu null per gerakan, null baru di-parent ke null sebelumnya; gerak 1 (0 → 1:16) putar Z 40° → 0 sambil mundur ke Z −2500; gerak 2 mulai bingkai 25; Graph Editor: Influence keluar kecil + masuk 100% (melesat lalu mengendap), keyframe tengah **Continuous** + kecepatan keluar dinaikkan sedikit supaya tidak berhenti; gerak terakhir sebelum potong dipercepat kuat (adegan berikut mulai cepat lalu melambat = potong bermomentum). **Hindari**: semua null memakai kurva sama; gerak bertumpuk yang arahnya saling meniadakan.
+- **Di mesin**: `kamera: [ trek1, trek2, … ]` (x/y/putar/maju dijumlah, zoom dikali; tiap trek keyframe sendiri, boleh preset), kurva **`'ae:<keluar>,<masuk>'`** (Influence AE, mis. `'ae:5,100'`, `'ae:70,45'`, `'ae:33,33'` = Easy Ease), `'bezier:x1,y1,x2,y2'`, dan **`'lanjut'`** (keyframe Continuous: kecepatan menyambung di keyframe tengah). Contoh: `skill-edit-rizky/contoh/berkas-rahasia.konfig.js`.
+
+### 3.17 Benda di jalur melengkung (Auto-Orient)
+- **Kapan**: roket, pesawat, panah peta, kertas terbang, mobil di jalan berkelok. **Kenapa**: lintasan lurus terasa mesin; lengkung + benda yang menghadap arah geraknya terasa hidup. **Cara** (AE): keyframe posisi, Pen pada titik → gagang Bezier, Transform › Auto-Orient › Orient Along Path, putar dasar −90° bila gambar menghadap atas, Motion Blur; titik akhir disembunyikan di balik benda (lapisan dipotong). **Di mesin**: `jalur: { titik: [[x, y], …], t, lama | akhir, ease, arah: 90 }` (kecepatan rata sepanjang busur).
 
 ---
 
@@ -153,6 +160,7 @@ Variasi: jangan memakai preset yang sama di dua adegan berurutan (`skill-edit-ri
 8. Arah kamera di sisi potong searah dengan perpindahan?
 
 ## Celah mesin
+- ✓ Kolase 1.6 (1 Des 2026): dolly perspektif `maju`, kamera bertumpuk, kurva AE `'ae:..'`/`'lanjut'`, kedalaman bidang `fokus`, potong cocok `samakan`, `jalur` + orientasi.
 - Orbit/kamera 3D sungguhan dan bidang perspektif untuk seluruh adegan (akali: `rig: 'miring'` + parallax berlawanan, atau klip Flow).
 - Dolly zoom sekali tulis (akali: zoom kamera + skala subjek terbalik).
 - Kekuatan handheld bertingkat (`kameraHidup` hanya hidup/mati); kamera sebagai fungsi sudah didukung mesin tetapi belum tercatat di `mesin.md`.

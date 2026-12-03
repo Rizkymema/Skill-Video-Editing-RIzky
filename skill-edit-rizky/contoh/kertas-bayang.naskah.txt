@@ -1,0 +1,5 @@
+# pola: balik
+L01 | Pernah heran kenapa edit orang lain terasa sinematik, punyamu biasa saja?
+L02 | Bukan soal plugin mahal.
+L03 | Bukan soal laptop tercepat.
+L04 | Tapi tahu detail kecil yang bikin editmu menonjol.

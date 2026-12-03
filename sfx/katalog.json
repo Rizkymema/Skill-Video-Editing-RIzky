@@ -34,7 +34,9 @@
   "ketukan": "dum-rendah",
   "masuk.sapu": "whoosh-rendah",
   "masuk.portal": "whoosh-angin",
-  "masuk.lepas": "kertas-geser"
+  "masuk.lepas": "kertas-geser",
+  "masuk.samakan": "whoosh-lembut",
+  "efek.hantam": "hit-gelap"
  },
  "bunyiMuncul": {
   "teks": "teks-muncul",
@@ -98,6 +100,17 @@
    "puncakDb": -1.1,
    "rmsMaks": -20.2,
    "sumber": "Epidemic Sound (unduhan 28 Nov 2026)"
+  },
+  "timer-digital": {
+   "kategori": "angka",
+   "berkas": "angka/timer-digital.mp3",
+   "judul": "Beeps, Timer, Digital Count",
+   "kapan": "hitungan mundur jam/timer digital",
+   "durasi": 1.8,
+   "puncak": 1.55,
+   "puncakDb": -0.5,
+   "rmsMaks": -18.8,
+   "sumber": "Epidemic Sound"
   },
   "amplop-buka": {
    "kategori": "kertas",
@@ -321,6 +334,17 @@
    "puncakDb": -8.9,
    "rmsMaks": -16.0,
    "sumber": "Epidemic Sound (koleksi D:\\Sound\\Sound Effect)"
+  },
+  "kaca-muncul": {
+   "kategori": "muncul",
+   "berkas": "muncul/kaca-muncul.mp3",
+   "judul": "User Interface, Click, Software, Interface, Pop Up, Notification, Glass, Clean",
+   "kapan": "kartu kaca UI muncul bersih",
+   "durasi": 0.24,
+   "puncak": 0.15,
+   "puncakDb": -1.8,
+   "rmsMaks": -16.0,
+   "sumber": "Epidemic Sound"
   },
   "kartu-gelembung": {
    "kategori": "muncul",
@@ -652,6 +676,28 @@
    "rmsMaks": -14.0,
    "sumber": "Epidemic Sound (koleksi D:\\Sound\\Sound Effect)"
   },
+  "akses-aman": {
+   "kategori": "ui",
+   "berkas": "ui/akses-aman.mp3",
+   "judul": "User Interface, Click, Access Granted 04",
+   "kapan": "akses aman / verifikasi berhasil",
+   "durasi": 1.15,
+   "puncak": 0.15,
+   "puncakDb": -1.6,
+   "rmsMaks": -17.0,
+   "sumber": "Epidemic Sound"
+  },
+  "alert-blokir": {
+   "kategori": "ui",
+   "berkas": "ui/alert-blokir.mp3",
+   "judul": "User Interface, Alert, Warnings, Alert, Blocked",
+   "kapan": "peringatan akses ditolak / diblokir",
+   "durasi": 0.24,
+   "puncak": 0.01,
+   "puncakDb": -4.2,
+   "rmsMaks": -17.0,
+   "sumber": "Epidemic Sound"
+  },
   "berhasil": {
    "kategori": "ui",
    "berkas": "ui/berhasil.mp3",
@@ -673,6 +719,28 @@
    "puncakDb": -4.5,
    "rmsMaks": -17.0,
    "sumber": "Epidemic Sound (koleksi D:\\Sound\\Sound Effect)"
+  },
+  "hp-getar": {
+   "kategori": "ui",
+   "berkas": "ui/hp-getar.mp3",
+   "judul": "Communications, Cellphone, Mobile Phone, Vibrate, Held In Hand 01",
+   "kapan": "ponsel bergetar di tangan",
+   "durasi": 0.61,
+   "puncak": 0.04,
+   "puncakDb": -12.2,
+   "rmsMaks": -17.0,
+   "sumber": "Epidemic Sound"
+  },
+  "hp-kunci": {
+   "kategori": "ui",
+   "berkas": "ui/hp-kunci.mp3",
+   "judul": "User Interface, Beep, Smartphone, Lock Screen, Unlock, Designed 19",
+   "kapan": "layar ponsel dikunci / dibuka / gembok aktif",
+   "durasi": 0.65,
+   "puncak": 0.47,
+   "puncakDb": -6.6,
+   "rmsMaks": -17.0,
+   "sumber": "Epidemic Sound"
   },
   "hud-muncul": {
    "kategori": "ui",
@@ -784,6 +852,17 @@
    "rmsMaks": -17.7,
    "sumber": "Epidemic Sound (koleksi D:\\Sound\\Sound Effect)"
   },
+  "konfirmasi-ringan": {
+   "kategori": "ui",
+   "berkas": "ui/konfirmasi-ringan.mp3",
+   "judul": "User Interface, Click, UI Buttons, Confirm, Light",
+   "kapan": "konfirmasi pilihan UI ringan",
+   "durasi": 0.73,
+   "puncak": 0.01,
+   "puncakDb": -9.0,
+   "rmsMaks": -17.0,
+   "sumber": "Epidemic Sound"
+  },
   "menu-buka": {
    "kategori": "ui",
    "berkas": "ui/menu-buka.mp3",
@@ -827,6 +906,39 @@
    "puncakDb": -5.0,
    "rmsMaks": -17.1,
    "sumber": "Epidemic Sound (koleksi D:\\Sound\\Sound Effect)"
+  },
+  "sentuh-kaca": {
+   "kategori": "ui",
+   "berkas": "ui/sentuh-kaca.mp3",
+   "judul": "User Interface, Click, UI Buttons, Glassy, Touch",
+   "kapan": "sentuhan tombol kaca modern",
+   "durasi": 0.16,
+   "puncak": 0.01,
+   "puncakDb": -9.9,
+   "rmsMaks": -17.0,
+   "sumber": "Epidemic Sound"
+  },
+  "telepon-dering": {
+   "kategori": "ui",
+   "berkas": "ui/telepon-dering.mp3",
+   "judul": "Communications, Cellphone, Ringtone, Double Ringing 05",
+   "kapan": "telepon berdering dua kali (panggilan masuk)",
+   "durasi": 2.87,
+   "puncak": 2.19,
+   "puncakDb": -6.2,
+   "rmsMaks": -17.0,
+   "sumber": "Epidemic Sound"
+  },
+  "telepon-tutup": {
+   "kategori": "ui",
+   "berkas": "ui/telepon-tutup.mp3",
+   "judul": "Communications, Telephone, Mobile Phone, Hang Up Beeps",
+   "kapan": "nada tutup telepon / panggilan diputus",
+   "durasi": 1.44,
+   "puncak": 0.2,
+   "puncakDb": -1.0,
+   "rmsMaks": -17.7,
+   "sumber": "Epidemic Sound"
   }
  },
  "muncul": {

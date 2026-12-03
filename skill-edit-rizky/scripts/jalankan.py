@@ -508,7 +508,7 @@ def buka(html, lebar=600, tinggi=1000):
     br = None
     for opsi in ({}, {'channel': 'chrome'}, {'channel': 'msedge'}, {'executable_path': '/opt/pw-browsers/chromium'}):
         try:
-            br = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'], **opsi)
+            br = pw.chromium.launch(args=['--autoplay-policy=no-user-gesture-required', '--disable-accelerated-video-decode', '--disable-background-media-suspend', '--disable-renderer-backgrounding'], **opsi)
             break
         except Exception:
             continue

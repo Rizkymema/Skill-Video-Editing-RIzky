@@ -151,11 +151,25 @@ const TEMA = {
   'panggung-korporat': { grade: 'panggung-korporat', kuning: '#f2b632', merah: '#d8261c', stabilo: 'rgba(216,38,28,.45)', musik: 'dokumenter', bpm: 84, latar: { pola: 'polos', warna: '#16181b' },
                          gayaTeks: { stiker: { font: '"KR Anton","Anton","Impact","Arial Narrow",sans-serif', kotak: '#e8792b', tepiKotak: '#f2b632', warna: '#2a1a0a' }, padat: { warna: '#f2b632', bayang: true }, serif: { font: '"KR Inter","Inter","Segoe UI",Arial,sans-serif', gaya: '300', warna: '#1d1d1f' }, tebal: { warna: '#1d1d1f' } } },
   'diorama-kreator':   { grade: 'diorama-kreator', kuning: '#e04a3f', merah: '#e04a3f', stabilo: 'rgba(224,74,63,.45)', musik: 'pulsa', bpm: 118, latar: { pola: 'polos', warna: '#160f0e' },
-                         gayaTeks: { judul: { font: '"KR Inter","Inter","Segoe UI",Arial,sans-serif', gaya: '300', warna: '#f4efe8', kapital: false, bayang: true }, tangan: { warna: '#e04a3f', bayang: false }, padat: { warna: '#f4efe8' }, mesin: { warna: '#2a2522' }, stiker: { kotak: '#e04a3f', tepiKotak: '#e04a3f', warna: '#ffffff' } } }
+                         gayaTeks: { judul: { font: '"KR Inter","Inter","Segoe UI",Arial,sans-serif', gaya: '300', warna: '#f4efe8', kapital: false, bayang: true }, tangan: { warna: '#e04a3f', bayang: false }, padat: { warna: '#f4efe8' }, mesin: { warna: '#2a2522' }, stiker: { kotak: '#e04a3f', tepiKotak: '#e04a3f', warna: '#ffffff' } } },
+  // 1 Des 2026 — bedah tutorial AE Vane Motion (reel gaya earn.edits "Destroying the Moon"): malam sinematik + kilas balik hitam-putih,
+  // judul miring merah/putih bercahaya, pil merah tahun, glow, bayangan biru, tepi kabur, kedip film (resep: berkas-rahasia.md)
+  'berkas-rahasia':    { grade: 'berkas-rahasia', kuning: '#e3271d', merah: '#e3271d', stabilo: 'rgba(227,39,29,.5)', musik: 'misteri', bpm: 78, latar: { pola: 'polos', warna: '#0a0c11' },
+                         gayaTeks: { padat: { font: '"KR Anton","Anton","Impact","Arial Narrow",sans-serif', gaya: 'italic 400', warna: '#f3f1ec', kapital: true, bayang: true },
+                                     judul: { font: '"KR Anton","Anton","Impact","Arial Narrow",sans-serif', gaya: 'italic 400', warna: '#f3f1ec', kapital: true, bayang: true },
+                                     stiker: { font: '"KR Inter","Inter","Segoe UI",Arial,sans-serif', gaya: '800', kapital: false, kotak: '#e3271d', tepiKotak: false, warna: '#ffffff', uk: 96 },
+                                     label: { kotak: 'rgba(10,12,16,.82)', warna: '#f3f1ec' }, elegan: { warna: '#e9e6df' } } },
+  // 1 Des 2026 (2) — bedah tutorial AE BeTheCut Studio (reel meja kertas): kertas kisi terang di bawah bayangan jendela, foto/kertas
+  // tersemat yang sudutnya bergetar, judul Inter tebal abu + satu kata skrip biru, uang/kertas berjatuhan, getar halus + invert sekejap
+  'kertas-bayang':     { grade: 'kertas-bayang', kuning: '#2f7fe0', merah: '#d6342c', skrip: '#2f7fe0', stabilo: 'rgba(47,127,224,.22)', musik: 'pad', bpm: 96,
+                         latar: { pola: 'grid', warna: '#e6e4df', warnaGaris: 'rgba(70,70,70,.14)', jarak: 86 },
+                         gayaTeks: { judul: { font: '"KR Inter","Inter","Segoe UI",Arial,sans-serif', gaya: '800', warna: '#2e2e2e', kapital: false, bayang: false },
+                                     padat: { warna: '#2e2e2e', bayang: false }, tebal: { warna: '#2e2e2e' }, tangan: { warna: '#2f7fe0', bayang: false },
+                                     label: { kotak: 'rgba(255,255,255,.82)', warna: '#2e2e2e' }, stiker: { kotak: '#2e2e2e', tepiKotak: false, warna: '#ffffff' } } }
 };
 const TM = TEMA[K.tema] || TEMA.arsip;
 const BENIH = K.benih ?? [...String(K.judul || 'kolase')].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) % 9973, 7); // variasi musik/derau per video
-const P = Object.assign({ kertas: '#ece2c8', gelap: '#14110d', merah: TM.merah, kuning: TM.kuning, stabilo: TM.stabilo, biru: '#1f45b5', tinta: '#1b1712', putih: '#ffffff' }, K.palet || {});
+const P = Object.assign({ kertas: '#ece2c8', gelap: '#14110d', merah: TM.merah, kuning: TM.kuning, stabilo: TM.stabilo, biru: '#1f45b5', tinta: '#1b1712', putih: '#ffffff', skrip: TM.skrip || '#2f7fe0' }, K.palet || {});
 const ZONA = POTRET ? { atas: 0.08 * H, bawah: 0.70 * H, kiri: 0.05 * W, kanan: 0.87 * W, sub: 0.62 * H }
                     : { atas: 0.05 * H, bawah: 0.80 * H, kiri: 0.04 * W, kanan: 0.96 * W, sub: 0.84 * H };
 
@@ -177,7 +191,34 @@ const E = {
   pegas: x => (x >= 1 ? 1 : 1 - Math.exp(-6.5 * x) * Math.cos(x * Math.PI * 2.6)),
   outBounce: x => { const n = 7.5625, d = 2.75; if (x < 1 / d) return n * x * x; if (x < 2 / d) return n * (x -= 1.5 / d) * x + .75; if (x < 2.5 / d) return n * (x -= 2.25 / d) * x + .9375; return n * (x -= 2.625 / d) * x + .984375; }
 };
-const fe = e => (typeof e === 'function' ? e : E[e] || E.outCubic);
+/* Kolase 1.6 (bedah tutorial After Effects "Destroying the Moon", 1 Des 2026): kurva dari Graph Editor AE.
+   'ae:<pengaruh keluar>,<pengaruh masuk>' = dua keyframe Easy Ease dengan Influence (%) seperti di AE (kecepatan 0 di kedua ujung):
+   'ae:33,33' = Easy Ease bawaan, 'ae:5,100' = melesat lalu lama melambat, 'ae:100,10' = pelan lalu menghantam.
+   'bezier:x1,y1,x2,y2' = cubic-bezier CSS. Hasilnya disimpan supaya tidak dihitung ulang tiap bingkai. */
+function kurvaBezier(x1, y1, x2, y2) {
+  const bx = u => 3 * (1 - u) * (1 - u) * u * x1 + 3 * (1 - u) * u * u * x2 + u * u * u, by = u => 3 * (1 - u) * (1 - u) * u * y1 + 3 * (1 - u) * u * u * y2 + u * u * u;
+  return x => { if (x <= 0) return 0; if (x >= 1) return 1; let a = 0, b = 1; for (let i = 0; i < 26; i++) { const m = (a + b) / 2; if (bx(m) < x) a = m; else b = m; } return by((a + b) / 2); };
+}
+const KURVA = {};
+function kurvaTeks(e) {
+  if (KURVA[e]) return KURVA[e];
+  const [jenis, isi] = e.split(':'), n = String(isi || '').split(',').map(Number);
+  if (jenis === 'ae' && n.length >= 2 && n.every(isFinite)) KURVA[e] = kurvaBezier(jepit(n[0] / 100, .001, 1), 0, 1 - jepit(n[1] / 100, .001, 1), 1);
+  else if (jenis === 'bezier' && n.length === 4 && n.every(isFinite)) KURVA[e] = kurvaBezier(jepit(n[0]), n[1], jepit(n[2]), n[3]);
+  return KURVA[e] || E.outCubic;
+}
+const fe = e => (typeof e === 'function' ? e : E[e] || (typeof e === 'string' && e.includes(':') ? kurvaTeks(e) : E.outCubic));
+/* 'lanjut' (AE: keyframe "Continuous"/roving): ruas tidak berhenti di keyframe tengah; kecepatan menyambung (Catmull-Rom),
+   berhenti halus hanya di keyframe pertama & terakhir. Tulis 'lanjut' di setiap keyframe ruas yang tidak boleh berhenti. */
+function hermiteKunci(kf, i, t) {
+  const [t0, a] = kf[i - 1], [t1, b] = kf[i], dt = t1 - t0, u = jepit((t - t0) / dt), pr = kf[i - 2], nx = kf[i + 1];
+  const h00 = 2 * u ** 3 - 3 * u * u + 1, h10 = u ** 3 - 2 * u * u + u, h01 = -2 * u ** 3 + 3 * u * u, h11 = u ** 3 - u * u;
+  const sk = (va, vb, vp, vn) => { const m0 = pr && vp !== undefined ? (vb - vp) / (t1 - pr[0]) * dt : 0, m1 = nx && vn !== undefined ? (vn - va) / (nx[0] - t0) * dt : 0; return h00 * va + h10 * m0 + h01 * vb + h11 * m1; };
+  if (typeof a === 'number') return sk(a, b, pr && pr[1], nx && nx[1]);
+  if (Array.isArray(a)) return a.map((v, j) => sk(v, b[j], pr && pr[1][j], nx && nx[1][j]));
+  if (a && typeof a === 'object') { const o = {}; for (const q in Object.assign({}, a, b)) { const va = a[q] ?? b[q], vb = b[q] ?? a[q]; o[q] = typeof va === 'number' ? sk(va, vb, pr && (pr[1][q] ?? va), nx && (nx[1][q] ?? vb)) : (u < .5 ? va : vb); } return o; }
+  return u < .5 ? a : b;
+}
 /** kemajuan 0..1 dengan easing: maju(t, mulai, lama, 'outBack') */
 function maju(t, mulai = 0, lama = 1, ease = 'outCubic') { return fe(ease)(jepit((t - mulai) / Math.max(1e-6, lama))); }
 /** antara(t, a, b): 1 selama a ≤ t < b, dengan masuk/keluar halus selebar f detik */
@@ -195,6 +236,7 @@ function kunci(t, kf) {
   if (t <= kf[0][0]) return kf[0][1];
   for (let i = 1; i < kf.length; i++) {
     if (t < kf[i][0]) {
+      if (kf[i][2] === 'lanjut') return hermiteKunci(kf, i, t);
       const [t0, a] = kf[i - 1], [t1, b, e] = kf[i], k = fe(e || 'inOutCubic')((t - t0) / (t1 - t0));
       if (typeof a === 'number') return lerp(a, b, k);
       if (typeof a === 'string' && a[0] === '#') return campur(a, b, k);
@@ -936,12 +978,37 @@ function ukuranLapis(L, e) {
   else s = Math.min(W * .78 / e.w, H * .5 / e.h) * (L.skala ?? 1);
   return (L._s = { s, penuh });
 }
+/* Kolase 1.6 — jalur gerak melengkung + Auto-Orient (AE: titik posisi diberi gagang Bezier, Transform › Auto-Orient › Orient Along Path).
+   jalur: { titik: [[x, y], ...] (piksel bingkai, ≥ 2; kurva halus Catmull-Rom lewat semua titik), t, lama (1,5) | akhir, ease ('inOutSine';
+   boleh 'ae:..'/'linear'), arah: true (sisi kanan gambar menghadap arah gerak) | angka ° tambahan (gambar menghadap ATAS = 90) | false }.
+   Kecepatan rata sepanjang lengkung (parameter panjang busur). Roket ke bulan, pesawat kertas, mobil di jalan berkelok, panah di peta. */
+function tabelJalur(L) {
+  if (L._jalurT) return L._jalurT;
+  const P = L.jalur.titik || [], n = P.length, pt = [];
+  const ambil = i => P[Math.max(0, Math.min(n - 1, i))];
+  for (let i = 0; i < n - 1; i++) for (let s = 0; s < 24; s++) {
+    const u = s / 24, p0 = ambil(i - 1), p1 = ambil(i), p2 = ambil(i + 1), p3 = ambil(i + 2), u2 = u * u, u3 = u2 * u;
+    pt.push([0, 1].map(j => .5 * (2 * p1[j] + (-p0[j] + p2[j]) * u + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * u2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * u3)));
+  }
+  pt.push(P[n - 1].slice());
+  const pj = [0]; for (let i = 1; i < pt.length; i++) pj.push(pj[i - 1] + Math.hypot(pt[i][0] - pt[i - 1][0], pt[i][1] - pt[i - 1][1]));
+  return (L._jalurT = { pt, pj, total: pj[pj.length - 1] || 1 });
+}
+function jalurLapis(L, a, t, st) {
+  const o = L.jalur; if (!o.titik || o.titik.length < 2) return;
+  const t0 = tLapis(a, o.t ?? L.t ?? 0), t1 = o.akhir !== undefined ? tLapis(a, o.akhir) : t0 + (o.lama ?? 1.5), u = fe(o.ease || 'inOutSine')(jepit((t - t0) / Math.max(1e-3, t1 - t0)));
+  const T_ = tabelJalur(L), s = u * T_.total; let i = 1; while (i < T_.pj.length - 1 && T_.pj[i] < s) i++;
+  const p0 = T_.pt[i - 1], p1 = T_.pt[i], k = jepit((s - T_.pj[i - 1]) / Math.max(1e-6, T_.pj[i] - T_.pj[i - 1]));
+  st.x = lerp(p0[0], p1[0], k); st.y = lerp(p0[1], p1[1], k);
+  if (o.arah !== false && o.arah !== undefined) st.putar += Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) * 180 / Math.PI + (o.arah === true ? 0 : +o.arah || 0);
+}
 function keadaan(L, a, t) {
   const t0 = tLapis(a, L.t), t1 = L.akhir !== undefined ? tLapis(a, L.akhir) : Infinity, m = normGerak(L.masuk), k = normGerak(L.keluar);
   // adegan baru sudah tergambar sebelum titik potong (perpindahan berlapis): lapisan yang mulai di detik 0 ikut tampil
   if (t < t0 - 1e-6 && !(t0 <= 1e-6 && t > -(a.lamaMasuk || 0) - .05)) return null;
   const st = { x: L.x ?? CX, y: L.y ?? CY, skala: 1, putar: L.putar || 0, condong: L.condong || 0, alfa: L.alfa ?? 1, blur: L.blur || 0, sapu: 1, t: Math.max(0, t - t0) };
   if (L.gerak) Object.assign(st, kunci(t, L.gerak.map(([tt, v, e]) => [tLapis(a, tt), Object.assign({ x: st.x, y: st.y, skala: st.skala, putar: st.putar, condong: st.condong, alfa: st.alfa, blur: st.blur }, v), e])));
+  if (L.jalur) jalurLapis(L, a, t, st);
   const jauh = d => (d[1] ? H * 1.05 : W * 1.05);
   if (m) {
     const lama = m.lama ?? LAMA_MASUK[m.gaya] ?? .4, p = jepit((t - t0) / lama), d = arahVektor(m.dari || (m.gaya === 'jatuh' ? 'atas' : 'bawah')), sg = m.putar ?? (d[0] || d[1]) * 9;
@@ -986,11 +1053,22 @@ const PRESET_KAMERA = {
   kanan: [[0, { x: -90, zoom: 1.08 }], [1, { x: 90, zoom: 1.11 }, 'inOutSine']], guling: [[0, { putar: -2.5, zoom: 1.08 }], [1, { putar: 2, zoom: 1.14 }, 'inOutSine']],
   tenang: [[0, { zoom: 1.03 }], [1, { zoom: 1.07 }, 'linear']]
 };
-function kameraMurni(a, t) {
-  const k = { x: 0, y: 0, zoom: 1, putar: 0 }, kam = a.kamera ?? 'dorong';
+function trekKamera(a, kam, t) {
+  const k = { x: 0, y: 0, zoom: 1, putar: 0, maju: 0 };
   const kf = typeof kam === 'string' ? (PRESET_KAMERA[kam] || PRESET_KAMERA.dorong).map(([f, v, e]) => [f * a.d, v, e]) : Array.isArray(kam) ? kam.map(([tt, v, e]) => [tLapis(a, tt), v, e]) : null;
-  if (kf) Object.assign(k, kunci(t, kf.map(([tt, v, e]) => [tt, Object.assign({ x: 0, y: 0, zoom: 1, putar: 0 }, v), e])));
+  if (kf) Object.assign(k, kunci(t, kf.map(([tt, v, e]) => [tt, Object.assign({ x: 0, y: 0, zoom: 1, putar: 0, maju: 0 }, v), e])));
   else if (typeof kam === 'function') Object.assign(k, kam(t));
+  return k;
+}
+/* Kolase 1.6: kamera berlapis = rantai null di After Effects (tiap null membawa satu gerakan, waktunya boleh bertumpuk).
+   kamera: [ trek1, trek2, ... ] dengan tiap trek = keyframe [[t, {x, y, zoom, putar, maju}, ease], ...] atau nama preset.
+   x/y/putar/maju dijumlah, zoom dikali. maju = dolly sungguhan (0 = diam; 0,5 = kamera maju separuh jarak ke bidang z 1):
+   lapisan dekat membesar jauh lebih cepat daripada latar, dan lapisan yang dilewati kamera kabur lalu hilang (terbang menembus). */
+function kameraMurni(a, t) {
+  const kam = a.kamera ?? 'dorong';
+  if (!(Array.isArray(kam) && kam.length && (Array.isArray(kam[0]) && Array.isArray(kam[0][0]) || typeof kam[0] === 'string' || typeof kam[0] === 'function'))) return trekKamera(a, kam, t);
+  const k = { x: 0, y: 0, zoom: 1, putar: 0, maju: 0 };
+  kam.forEach(tr => { const v = trekKamera(a, tr, t); k.x += v.x || 0; k.y += v.y || 0; k.zoom *= v.zoom ?? 1; k.putar += v.putar || 0; k.maju += v.maju || 0; });
   return k;
 }
 /* momentum perpindahan (bedah earn.edits): adegan lama dipercepat ke satu arah sampai titik potong, adegan baru
@@ -1022,14 +1100,56 @@ function aktifKamera(a, t, T) {
   const k = kameraMurni(a, t), mo = momen(a, t);
   k.x += mo.x; k.y += mo.y; k.zoom *= Math.exp(mo.lz); k.putar += mo.r;
   if (K.kameraHidup !== false) { k.x += derau(T * .23 + a.i * 7) * 5; k.y += derau(T * .19 + 3 + a.i) * 5; k.putar += derau(T * .11 + a.i) * .12; }
+  const gt = a.getar ?? K.getar; // 1.7 getar halus terus-menerus (AE: Transform + Slider Control, nilai 2 biasa / 10 di hentakan)
+  if (gt) { const o = typeof gt === 'object' && !Array.isArray(gt) ? gt : { kuat: gt }, kv = Array.isArray(o.kuat) ? kunci(t, o.kuat.map(([tt, v, e]) => [tLapis(a, tt), v, e])) : o.kuat ?? 3, lj = o.laju ?? 9;
+    if (kv) { k.x += derau(T * lj + 17.3) * kv; k.y += derau(T * lj * 1.13 + 41.7) * kv; } }
   (a.efek || []).forEach(e => { if (e.jenis !== 'guncang') return; const t0 = tLapis(a, e.t), q = (t - t0) / (e.lama ?? .4); if (q >= 0 && q < 1) { const g = (e.kuat ?? 1) * (1 - q); k.x += (acak(Math.floor(T * 30)) - .5) * 46 * g; k.y += (acak(Math.floor(T * 30) + 9) - .5) * 46 * g; } });
   (a.lapis || []).forEach(L => { const m = normGerak(L.masuk); if (m && (m.gaya === 'jatuh' || m.gaya === 'cap') && m.guncang !== false) { const tl = tLapis(a, L.t) + (m.lama ?? LAMA_MASUK[m.gaya]) * (m.gaya === 'jatuh' ? .36 : 1), q = (t - tl) / .3; if (q >= 0 && q < 1) { const g = (m.guncang ?? .5) * (1 - q); k.x += (acak(Math.floor(T * 30) + 3) - .5) * 40 * g; k.y += (acak(Math.floor(T * 30) + 13) - .5) * 40 * g; } } });
+  if (a.masuk === 'samakan' && a.i > 0 && !a._samHitung) samakanKamera(a, t, k);
   return k;
 }
+/* hantam (Motion Tile AE: pusat ubin 1000 → 940 (3 bingkai) → 970 → 960): sentak 40 px, pantul −20, +10, mengendap. s = detik */
+const HENTAK = s => (s < 0 ? 0 : Math.exp(-6.9 * s) * Math.cos(Math.PI * 10 * s));
 const faktorZ = z => .35 + .65 * jepit(z ?? 1, 0, 2.4);
+/* Kolase 1.6 dolly: jarak lapisan ke kamera (z 1 = 1; z 0 ≈ 2,9; z 2 ≈ 0,6). kam.maju mendekatkan kamera; skala = jarak lama / jarak baru */
+const jarakZ = z => 1 / faktorZ(z);
+function skalaMaju(kam, z) { const m = kam.maju || 0; if (!m) return 1; const D = jarakZ(z); return D / Math.max(.035 * D, D - m); }
 function pasangKamera(c, kam, z) {
-  const f = faktorZ(z), zf = 1 + (kam.zoom - 1) * f;
+  const f = faktorZ(z), zf = (1 + (kam.zoom - 1) * f) * skalaMaju(kam, z);
   c.translate(CX, CY); c.rotate(kam.putar * f * Math.PI / 180); c.scale(zf, zf); c.translate(-CX - kam.x * f, -CY - kam.y * f);
+}
+/* posisi + lebar sebuah lapisan di layar (piksel bingkai) untuk kamera kam; dipakai potong cocok 'samakan' */
+function layarLapis(a, L, t, kam) {
+  const st = keadaan(L, a, t); if (!st) return null;
+  const [w0, h0, e] = ukuranIsi(L), uk = (L.gambar || L.urutan) ? ukuranLapis(L, e) : { s: L.benda && L.lebarTampil ? L.lebarTampil / w0 : L.skala ?? 1, penuh: false };
+  const z = L.z ?? (L.pola ? 0 : uk.penuh ? .3 : 1), f = faktorZ(z), zf = (1 + (kam.zoom - 1) * f) * skalaMaju(kam, z), r = kam.putar * f * Math.PI / 180;
+  const dx = (st.x - CX - kam.x * f) * zf, dy = (st.y - CY - kam.y * f) * zf;
+  return { x: CX + dx * Math.cos(r) - dy * Math.sin(r), y: CY + dx * Math.sin(r) + dy * Math.cos(r), w: w0 * uk.s * st.skala * zf, putar: st.putar + kam.putar * f, st, z, f, sm: skalaMaju(kam, z) };
+}
+/* potong cocok (match cut, AE: dua lapisan berbentuk sama dijajarkan dengan guide lalu dipotong keras): kamera adegan baru
+   digeser otomatis supaya benda samakan.ke menempati posisi + ukuran benda samakan.dari tepat di bingkai terakhir adegan lama,
+   lalu geseran itu lepas pelan (samakan.lama, bawaan 0,9 dtk) sehingga gerak kamera adegan baru mengambil alih. */
+function samakanKamera(a, t, k) {
+  const o = typeof a.samakan === 'string' ? { dari: a.samakan, ke: a.samakan } : (a.samakan || {}), lama = o.lama ?? .9;
+  if (t > lama) return;
+  if (a._sam === undefined) {
+    a._sam = null; const b = A[a.i - 1], LA = b && b.lapis.find(L => L.id === (o.dari || o.ke)), LB = a.lapis.find(L => L.id === (o.ke || o.dari));
+    if (LA && LB) {
+      a._samHitung = b._samHitung = true;
+      try {
+        const tA = b.d - .5 / FPS, kA = aktifKamera(b, tA, b.mulai + tA), kB = aktifKamera(a, 0, a.mulai), sA = layarLapis(b, LA, tA, kA), sB = layarLapis(a, LB, 0, kB);
+        if (sA && sB && sB.w > 1) {
+          const f = sB.f, zfB = sA.w / Math.max(1e-3, sB.w / ((1 + (kB.zoom - 1) * f) * sB.sm)), zoomBaru = 1 + (zfB / sB.sm - 1) / f;
+          const putarBaru = (sA.putar - sB.st.putar) / f, r = putarBaru * f * Math.PI / 180, ex = sA.x - CX, ey = sA.y - CY;
+          const ux = (ex * Math.cos(r) + ey * Math.sin(r)) / zfB, uy = (-ex * Math.sin(r) + ey * Math.cos(r)) / zfB;
+          a._sam = { x: (sB.st.x - CX - ux) / f - kB.x, y: (sB.st.y - CY - uy) / f - kB.y, zoom: zoomBaru / kB.zoom, putar: putarBaru - kB.putar };
+        }
+      } finally { a._samHitung = b._samHitung = false; }
+    } else catatSekali(`samakan di adegan "${a.id}": lapisan ber-id "${o.dari || o.ke}" harus ada di adegan sebelumnya dan "${o.ke || o.dari}" di adegan ini`);
+  }
+  if (!a._sam) return;
+  const g = 1 - fe(o.ease || 'inOutSine')(jepit(t / lama)), s = a._sam;
+  k.x += s.x * g; k.y += s.y * g; k.zoom *= Math.exp(Math.log(Math.max(1e-3, s.zoom)) * g); k.putar += s.putar * g;
 }
 
 /* ------------------------------------------------------------- teks kinetik */
@@ -1055,13 +1175,16 @@ function satuanTeks(L) {
   const uk = L.ukuran || g.uk, berat = g.gaya || '400', font = (s = 1) => `${berat} ${uk * s}px ${g.font}`;
   let teks = String(L.angka ? '' : L.teks ?? ''); if (g.kapital) teks = teks.toUpperCase();
   const maks = L.lebar || W * .84, sp = uk * .26, lh = uk * (L.spasi || 1.04), baris = [];
+  let dalamSkrip = false;
   String(teks).split('\n').forEach(par => {
     let cur = [], lw = 0;
     par.split(/\s+/).filter(Boolean).forEach(k => {
-      const aksen = /^\*.*\*$/.test(k) || /^\*/.test(k) ? 1 : 0, besar = /\^/.test(k) ? (L.besar || 1.5) : /~/.test(k) ? .65 : 1, s = k.replace(/[*^~]/g, '');
-      const ww = lebarTeks(s, font(besar));
+      const aksen = /^\*.*\*$/.test(k) || /^\*/.test(k) ? 1 : 0, besar = /\^/.test(k) ? (L.besar || 1.5) : /~/.test(k) ? .65 : 1, buka = /^_/.test(k), skrip = dalamSkrip || buka;
+      dalamSkrip = skrip && !/_[.,!?…:;"')]*$/.test(k); // _beberapa kata_ = satu rentang skrip
+      const s = skrip ? k.replace(/[*^~_]/g, '') : k.replace(/[*^~]/g, ''), fk = skrip ? `${g.gayaSkrip || '700'} ${uk * besar * (g.ukSkrip || 1.22)}px ${HURUF.tangan}` : null; // 1.7: _kata_ = kata skrip/tulisan tangan berwarna (acuan BeTheCut: "look *Plain*")
+      const ww = lebarTeks(s, fk || font(besar));
       if (cur.length && lw + sp + ww > maks) { baris.push({ kata: cur, w: lw }); cur = []; lw = 0; }
-      lw += (cur.length ? sp : 0) + ww; cur.push({ s, w: ww, besar, aksen });
+      lw += (cur.length ? sp : 0) + ww; cur.push({ s, w: ww, besar, aksen, skrip, fk });
     });
     if (cur.length) baris.push({ kata: cur, w: lw });
   });
@@ -1085,7 +1208,17 @@ function gambarTeks(c, L, a, t, st) {
   let teksAngka = null;
   if (L.angka) { const o = L.angka, t0 = tLapis(a, o.t ?? L.t), k = E.outCubic(jepit((t - t0) / (o.lama ?? 1.2))), v = lerp(o.dari ?? 0, o.ke, k); teksAngka = { v, o, k }; }
   c.save(); c.textBaseline = 'middle'; c.lineJoin = 'round';
-  if (g.kotak) { const pad = u.uk * .38, bw = u.lebar + pad * 2, bh = u.tinggi + pad * 1.1; c.fillStyle = g.kotak; sudutBulat(c, -bw / 2, -bh / 2, bw, bh, u.uk * .16); c.fill(); if (g.tepiKotak) { c.lineWidth = u.uk * .08; c.strokeStyle = g.tepiKotak; c.stroke(); } }
+  // 1.6 'ungkap' (AE: kotak Shape Layer melebar dari kiri 0 → penuh, teks di-matte ke kotak, animator Opacity+Position+Blur 30
+  // per huruf, Range Selector offset −100 → 100, Shape Ramp Up, Ease High 20 / Low 100): label tahun/angka/nama ala reel acuan
+  const ung = anim === 'ungkap', t0u = ung ? Math.min(...wk) : 0, lamaKotak = L.lamaKotak ?? .36, kb = ung ? fe(L.kurvaKotak || 'ae:6,88')(jepit((t - t0u) / lamaKotak)) : 1;
+  if (ung && t < t0u) { c.restore(); return; }
+  const padK = u.uk * .38, bwK = u.lebar + padK * 2, bhK = u.tinggi + padK * 1.1;
+  if (g.kotak && kb > .002) { c.fillStyle = g.kotak; sudutBulat(c, -bwK / 2, -bhK / 2, bwK * kb, bhK, Math.min(u.uk * .16, bwK * kb / 2)); c.fill(); if (g.tepiKotak) { c.lineWidth = u.uk * .08; c.strokeStyle = g.tepiKotak; c.stroke(); } }
+  const kl = L.kilap ? (L.kilap === true ? {} : L.kilap) : null, qK = kl ? (kl.tetap ? (kl.posisi ?? .38) : (t - tLapis(a, kl.t ?? (L.t ?? 0) + .35)) / (kl.lama ?? .8)) : -1;
+  let KG = null; // kilap pada teks (AE: CC Light Sweep di atas teks judul): pita cahaya ikut bentuk huruf
+  if (qK > 0 && qK < 1) { const lb = (kl.lebar ?? .22) * (u.lebar + u.tinggi), sud = (kl.sudut ?? 24) * Math.PI / 180, x0 = -u.lebar / 2 - lb + (u.lebar + lb * 2) * (kl.tetap ? qK : E.inOutSine(qK)), wr = kl.warna || '#ffffff';
+    KG = c.createLinearGradient(x0 - lb, u.tinggi * .5, x0 + lb, u.tinggi * .5 - lb * 2 * Math.tan(sud)); KG.addColorStop(0, alfa(wr, 0)); KG.addColorStop(.5, alfa(wr, kl.kuat ?? .6)); KG.addColorStop(1, alfa(wr, 0)); }
+  if (ung) { c.save(); c.beginPath(); if (g.kotak) c.rect(-bwK / 2, -bhK / 2, bwK * kb, bhK); else c.rect(-u.lebar - W, -u.tinggi / 2 - u.uk * 2, u.lebar * 2 + W * 2, u.tinggi + u.uk * 2.18); c.clip(); }
   if (teksAngka) {
     const o = teksAngka.o, uk = L.ukuran || g.uk, f = u.font(1), awal = o.awal || '', akhir = o.akhir || '', v = teksAngka.v;
     const bulat = Math.floor(v + 1e-6), s = ribuan(bulat), lengkap = awal + s + akhir; c.font = f; const tw = c.measureText(lengkap).width;
@@ -1105,14 +1238,28 @@ function gambarTeks(c, L, a, t, st) {
     c.fillText(akhir, xx, 0);
     c.restore(); catatTeks(c, lengkap, -tw / 2, -uk * .55, tw, uk * 1.1, uk, L); return;
   }
-  let idx = 0, adaTampil = false;
+  let idx = 0, adaTampil = false, idxHuruf = 0, GRT = null;
+  if (L.gradien) { // 1.7 gradien teks (AE Layer Styles > Gradient Overlay): [atas, bawah] atau { warna: [..], jenis: 'radial' }
+    const o = Array.isArray(L.gradien) ? { warna: L.gradien } : L.gradien, w_ = o.warna || ['#ffffff', '#8a8a8a'], hh = u.tinggi / 2;
+    GRT = o.jenis === 'radial' ? c.createRadialGradient(0, -hh * .3, 0, 0, 0, Math.max(u.lebar, u.tinggi) * .7) : c.createLinearGradient(0, -hh, 0, hh);
+    w_.forEach((x, i) => GRT.addColorStop(i / Math.max(1, w_.length - 1), x));
+  }
   u.baris.forEach(b => {
     let xx = rata === 'kiri' ? 0 : rata === 'kanan' ? -b.w : -b.w / 2;
     b.kata.forEach(k => {
-      const f = u.font(k.besar), tk = wk[idx++] ?? 0, dt = t - tk, warna = k.aksen ? (L.aksen || P.kuning) : (L.warna || g.warna);
+      const f = k.fk || u.font(k.besar), tk = wk[idx++] ?? 0, dt = t - tk, warna = k.skrip ? (L.warnaSkrip || g.warnaSkrip || P.skrip) : k.aksen ? (L.aksen || P.kuning) : (GRT || L.warna || g.warna);
       c.font = f;
-      const tulis = (s, x0, y0, al) => { c.globalAlpha = al * st.alfa; if (g.bayang) { c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 20 * SK; c.shadowOffsetY = 7 * SK; } if (L.garis) { c.lineWidth = u.uk * .12; c.strokeStyle = L.garis; c.strokeText(s, x0, y0); } c.fillStyle = warna; c.fillText(s, x0, y0); c.shadowColor = 'transparent'; };
-      if (anim === 'jatuh' || anim === 'ketik') {
+      const tulis = (s, x0, y0, al) => { c.globalAlpha = al * st.alfa; if (g.bayang) { c.shadowColor = 'rgba(0,0,0,.5)'; c.shadowBlur = 20 * SK; c.shadowOffsetY = 7 * SK; } if (L.garis) { c.lineWidth = u.uk * .12; c.strokeStyle = L.garis; c.strokeText(s, x0, y0); } c.fillStyle = warna; c.fillText(s, x0, y0); c.shadowColor = 'transparent';
+        if (KG) { c.save(); c.globalCompositeOperation = 'screen'; c.fillStyle = KG; c.fillText(s, x0, y0); c.restore(); } };
+      if (ung) {
+        let cx = xx; const tiapU = L.tiap ?? .035, mulaiH = Math.max(tk, t0u + lamaKotak * .42);
+        for (let h = 0; h < k.s.length; h++) {
+          const ch = k.s[h], cw = c.measureText(ch).width, q = jepit((t - mulaiH - (idxHuruf + h) * tiapU) / (L.lamaHuruf ?? .42));
+          if (q > 0) { const e_ = fe('ae:20,100')(q), bl = (1 - e_) * 30 * (u.uk / 120); c.save(); if (bl > .4) c.filter = tambahFilter(`blur(${(bl * SK).toFixed(1)}px)`); tulis(ch, cx, b.y + u.uk * .7 * (1 - e_), jepit(e_ * 1.3)); c.restore(); adaTampil = adaTampil || q >= 1; }
+          cx += cw;
+        }
+        idxHuruf += k.s.length;
+      } else if (anim === 'jatuh' || anim === 'ketik') {
         let cx = xx;
         for (let h = 0; h < k.s.length; h++) {
           const ch = k.s[h], cw = c.measureText(ch).width, th = tk + h * (L.tiap ?? .05), q = jepit((t - th) / .5);
@@ -1124,8 +1271,9 @@ function gambarTeks(c, L, a, t, st) {
           cx += cw;
         }
       } else if (dt >= 0 || anim === 'muncul' || anim === 'kabur' || anim === 'sapu') {
-        const q = anim === 'luncur' ? jepit(dt / .32) : anim === 'pop' ? jepit(dt / .3) : 1;
-        if (anim === 'luncur') { const off = 160 * (1 - E.outCubic(q)); for (let j = 2; j >= 0; j--) tulis(k.s, xx + off + j * off * .25, b.y, (j ? .22 : 1) * jepit(q * 1.8)); }
+        const q = anim === 'luncur' ? jepit(dt / .32) : anim === 'pop' ? jepit(dt / .3) : anim === 'angkat' ? jepit(dt / (L.lamaKata ?? .5)) : 1;
+        if (anim === 'angkat') { const e_ = E.outCubic(q), bl = (1 - e_) * 14 * (u.uk / 100); c.save(); if (bl > .4) c.filter = tambahFilter(`blur(${(bl * SK).toFixed(1)}px)`); tulis(k.s, xx, b.y + u.uk * .45 * (1 - e_), e_); c.restore(); } // 1.7 'angkat' = preset AE Text Fade Up per kata
+        else if (anim === 'luncur') { const off = 160 * (1 - E.outCubic(q)); for (let j = 2; j >= 0; j--) tulis(k.s, xx + off + j * off * .25, b.y, (j ? .22 : 1) * jepit(q * 1.8)); }
         else if (anim === 'pop') { c.save(); const s = Math.max(.001, E.outBack(q)); c.translate(xx + k.w / 2, b.y); c.scale(s, s); c.rotate((1 - q) * -.25); tulis(k.s, -k.w / 2, 0, jepit(q * 3)); c.restore(); }
         else tulis(k.s, xx, b.y, 1);
         adaTampil = true;
@@ -1133,6 +1281,7 @@ function gambarTeks(c, L, a, t, st) {
       xx += k.w + u.sp;
     });
   });
+  if (ung) c.restore();
   c.restore();
   if (adaTampil && anim !== 'ketik') catatTeks(c, u.baris.map(b => b.kata.map(k => k.s).join(' ')).join(' '), rata === 'kiri' ? 0 : rata === 'kanan' ? -u.lebar : -u.lebar / 2, -u.tinggi / 2, u.lebar, u.tinggi, u.uk, L);
 }
@@ -1153,7 +1302,7 @@ function ukuranIsi(L) {
 function lukisIsi(c, L, a, t, st, s) {
   if (L.pola) { gambarPola(c, L.pola, a.mulai + t); return; }
   const kaburLain = (L.teks !== undefined || L.angka || L.benda) && st.blur > 1.2; // teks/benda kabur (masuk 'terbang', fokus)
-  if (kaburLain) { c.save(); c.filter = `blur(${(st.blur * SK).toFixed(1)}px)`; }
+  if (kaburLain) { c.save(); c.filter = tambahFilter(`blur(${(st.blur * SK).toFixed(1)}px)`); }
   try { lukisIsi2(c, L, a, t, st, s); } finally { if (kaburLain) c.restore(); }
 }
 function lukisIsi2(c, L, a, t, st, s) {
@@ -1175,7 +1324,7 @@ function lukisIsi2(c, L, a, t, st, s) {
   const kh = L.gambar && L.klip && L.klip.kode ? fotoHidup(L, a, t) : null;
   if (L.bayangan && ee.alfa) { const b = bayangGb(ee), o = typeof L.bayangan === 'number' ? L.bayangan : .5; c.save(); c.globalAlpha *= o; c.drawImage(b.c, -dw / 2 - b.pad + dw * .015, -dh / 2 - b.pad + dh * .035, dw + b.pad * 2, dh + b.pad * 2); c.restore(); }
   const blurLayar = st.blur, blurSrc = blurLayar / Math.max(.05, s);
-  const filterKlip = () => [blurLayar > .5 ? `blur(${(blurLayar * SK).toFixed(1)}px)` : '', L.hitamPutih ? 'grayscale(1) contrast(1.15)' : ''].filter(Boolean).join(' ') || 'none';
+  const filterKlip = () => tambahFilter([blurLayar > .5 ? `blur(${(blurLayar * SK).toFixed(1)}px)` : '', L.hitamPutih ? 'grayscale(1) contrast(1.15)' : ''].filter(Boolean).join(' ') || 'none');
   if (kh && kh.f >= .999) { c.save(); c.filter = filterKlip(); c.drawImage(kh.img, -e.w / 2, -e.h / 2, e.w, e.h); c.restore(); return; }
   if (klipSaja && (blurLayar > .5 || L.hitamPutih)) { c.save(); c.filter = filterKlip(); c.drawImage(src, -dw / 2, -dh / 2, dw, dh); c.restore(); }
   else if (blurSrc > .7 && !ee.urutan) {
@@ -1192,11 +1341,11 @@ function lukisIsi2(c, L, a, t, st, s) {
 /* kilap: pita cahaya menyapu permukaan lapisan (foto, kartu, benda) sekali, mengikuti bentuk/alfa lapisan.
    L.kilap: true | { t, lama: .8, sudut: 24, lebar: .22, kuat: .6, warna } */
 function kilapLapis(c, L, a, t, src, dw, dh) {
-  const o = L.kilap === true ? {} : L.kilap, t0 = tLapis(a, o.t ?? (L.t ?? 0) + .35), q = (t - t0) / (o.lama ?? .8); if (q <= 0 || q >= 1) return;
+  const o = L.kilap === true ? {} : L.kilap, t0 = tLapis(a, o.t ?? (L.t ?? 0) + .35), q = o.tetap ? (o.posisi ?? .38) : (t - t0) / (o.lama ?? .8); if (q <= 0 || q >= 1) return; // tetap: true = kilau diam (volume, AE: CC Light Sweep tanpa keyframe)
   const sk = Math.min(1, 700 / Math.max(dw, dh)), w = Math.max(2, Math.round(dw * sk)), h = Math.max(2, Math.round(dh * sk));
   const tc = L._kilapC && L._kilapC.width === w && L._kilapC.height === h ? L._kilapC : (L._kilapC = Object.assign(document.createElement('canvas'), { width: w, height: h })), x = tc.getContext('2d');
   x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h); x.drawImage(src, 0, 0, w, h); x.globalCompositeOperation = 'source-in';
-  const sud = (o.sudut ?? 24) * Math.PI / 180, lb = (o.lebar ?? .22) * (w + h), pos = lerp(-lb, w + h * Math.tan(sud) + lb, E.inOutSine(q));
+  const sud = (o.sudut ?? 24) * Math.PI / 180, lb = (o.lebar ?? .22) * (w + h), pos = lerp(-lb, w + h * Math.tan(sud) + lb, o.tetap ? q : E.inOutSine(q));
   const g = x.createLinearGradient(pos - lb, 0, pos + lb * .2, -lb * Math.tan(sud)); const wr = o.warna || '#ffffff';
   g.addColorStop(0, alfa(wr, 0)); g.addColorStop(.5, alfa(wr, o.kuat ?? .6)); g.addColorStop(1, alfa(wr, 0));
   x.fillStyle = g; x.fillRect(0, 0, w, h);
@@ -1307,6 +1456,21 @@ function deformRig(rig, a, t, dw, dh) {
         const ry = nilaiRig(o.y ?? 0, a, t) * Math.PI / 180, rx = nilaiRig(o.x ?? 0, a, t) * Math.PI / 180, D = (o.jarak ?? 2.2) * Math.max(dw, dh);
         const x1 = x * Math.cos(ry), z1 = -x * Math.sin(ry), y2 = y * Math.cos(rx) - z1 * Math.sin(rx), z2 = y * Math.sin(rx) + z1 * Math.cos(rx), f = D / Math.max(D * .2, D + z2);
         x = x1 * f; y = y2 * f;
+      } else if (j === 'lengkung') { // 1.6 (AE: CC Cylinder pada koran yang tertiup angin): kertas melengkung pada silinder tegak lalu diputar 3D
+        const bs = nilaiRig(o.sudut ?? 70, a, t) * Math.PI / 180, ry = nilaiRig(o.y ?? 0, a, t) * Math.PI / 180, rx = nilaiRig(o.x ?? 0, a, t) * Math.PI / 180, rz = nilaiRig(o.z ?? 0, a, t) * Math.PI / 180, D = (o.jarak ?? 2.4) * Math.max(dw, dh);
+        let x1 = x, z1 = 0;
+        if (Math.abs(bs) > 1e-3) { const R = dw / bs, th = x / R; x1 = R * Math.sin(th); z1 = R * (1 - Math.cos(th)) * (o.balik ? -1 : 1); }
+        const x2 = x1 * Math.cos(ry) + z1 * Math.sin(ry), z2 = -x1 * Math.sin(ry) + z1 * Math.cos(ry);
+        const y3 = y * Math.cos(rx) - z2 * Math.sin(rx), z3 = y * Math.sin(rx) + z2 * Math.cos(rx), f = D / Math.max(D * .2, D + z3);
+        const x4 = x2 * f, y4 = y3 * f; x = x4 * Math.cos(rz) - y4 * Math.sin(rz); y = x4 * Math.sin(rz) + y4 * Math.cos(rz);
+      } else if (j === 'lipat') { // 1.7 (AE CC Page Turn, Fold Position = wiggle(2,8)): sudut kertas terangkat/terlipat dan bergetar terus
+        const sd = o.sudut || 'kananBawah', cu = /kanan/i.test(sd) ? 1 : 0, cv = /bawah/i.test(sd) ? 1 : 0, T2 = a.mulai + t;
+        const ukur = nilaiRig(o.lebar ?? .32, a, t) + (o.getar ?? .05) * derau(T2 * (o.laju ?? 2) + (o.fase ?? 0) * 9);
+        const du = cu ? 1 - u : u, dv = cv ? 1 - v : v, d = (du + dv) / Math.SQRT2, batas = ukur / Math.SQRT2;
+        if (d < batas) { const q = 1 - d / batas, ang = (nilaiRig(o.angkat ?? 55, a, t) + (o.getarSudut ?? 14) * derau(T2 * (o.laju ?? 2) * 1.3 + 4)) * Math.PI / 180 * q;
+          const nx = (cu ? 1 : -1) / Math.SQRT2, ny = (cv ? 1 : -1) / Math.SQRT2, jarak = (batas - d) * Math.max(dw, dh) * .8, D = 2.4 * Math.max(dw, dh);
+          const tekuk = jarak * (1 - Math.cos(ang)), angkat = jarak * Math.sin(ang), f = D / Math.max(D * .3, D - angkat);
+          x = (x - nx * tekuk) * f; y = (y - ny * tekuk) * f; }
       } else if (j === 'kibar') {
         const dari = o.dari || 'kiri', sv = dari === 'kiri' ? u : dari === 'kanan' ? 1 - u : dari === 'atas' ? v : 1 - v;
         const ph = (T_ / (o.periode ?? 1.6) - sv / (o.panjang ?? .7)) * Math.PI * 2, datar = dari === 'kiri' || dari === 'kanan', amp = (o.amp ?? .025) * (datar ? dh : dw) * sv;
@@ -1329,7 +1493,8 @@ function segitigaRig(c, src, sw, sh, s0, s1, s2, d0, d1, d2) {
   c.restore();
 }
 function gambarRig(c, src, dw, dh, rig, a, t) {
-  const f = deformRig(rig, a, t, dw, dh), nx = 6, ny = 8, sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, P = [];
+  const lk = [].concat(rig).some(r => r === 'lengkung' || (r && r.jenis === 'lengkung')); // lengkung butuh kolom rapat supaya busurnya halus
+  const f = deformRig(rig, a, t, dw, dh), nx = lk ? 14 : 6, ny = lk ? 6 : 8, sw = src.naturalWidth || src.width, sh = src.naturalHeight || src.height, P = [];
   for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) P.push(f(i / nx, j / ny));
   const S = (i, j) => [i / nx * sw, j / ny * sh], D = (i, j) => P[j * (nx + 1) + i];
   c.save(); c.translate(-dw / 2, -dh / 2); c.scale(dw / sw, dh / sh); // sumber dalam piksel gambar, tujuan dalam satuan lapisan
@@ -1412,7 +1577,7 @@ function gambarElemen(c, L, a, t, ee, s, blurLayar) {
     const fl = [], bl = blurLayar + est.blur;
     if (bl > .5) fl.push(`blur(${(bl * SK).toFixed(1)}px)`);
     if (Math.abs(est.terang) > .01) fl.push(`brightness(${Math.max(0, 1 + est.terang).toFixed(3)})`);
-    if (fl.length) c.filter = fl.join(' ');
+    if (fl.length) c.filter = tambahFilter(fl.join(' '));
     const bx = cv.x0 - dw / 2, by = cv.y0 - dh / 2;
     if (el.rig) { c.translate(bx + cv.w / 2, by + cv.h / 2); gambarRig(c, cv.c, cv.w, cv.h, el.rig, a, t); } else c.drawImage(cv.c, bx, by);
     c.restore();
@@ -1427,7 +1592,15 @@ function gambarLapis(c, a, L, t, kam, kamLalu) {
   const z = L.z ?? (L.pola ? 0 : uk.penuh ? .3 : 1);
   // blur gerak: bandingkan dengan keadaan 1 bingkai sebelumnya (lapisan + kamera)
   const dt = .9 / FPS, lalu = keadaan(L, a, t - dt) || st, f = faktorZ(z);
-  const pos = (s_, k_) => { const zf = 1 + (k_.zoom - 1) * f; return [(s_.x - CX - k_.x * f) * zf, (s_.y - CY - k_.y * f) * zf, zf * s_.skala]; };
+  if (kam.maju && !uk.penuh && !L.pola) { // 1.6 dolly: lapisan yang didekati kamera kabur (di luar fokus) lalu hilang saat dilewati
+    const D = jarakZ(z), d = (D - kam.maju) / D; if (d <= .045) return;
+    if (d < .3) { const al = jepit((d - .045) / .2), bl = 26 * (1 - d / .3) ** 1.5; for (const s_ of new Set([st, lalu])) { s_.alfa *= al; s_.blur += bl; } }
+  }
+  const fk = fokusAdegan(a, t, z); L._redup = fk ? fk.redup : 0; // 1.6 kedalaman bidang (fokus kamera AE)
+  if (fk && fk.blur > .05) { st.blur += fk.blur; if (lalu !== st) lalu.blur += fk.blur; }
+  L._blurNow = st.blur; // teks yang sedang dibawa gerak kamera besar (dolly dekat lensa, putar kamera) dinilai seperti teks yang sedang masuk
+  if (st.blur > 6 || (kam.maju && skalaMaju(kam, z) > 1.25) || Math.abs(kam.putar * f) > 6) L._masukAktif = true;
+  const pos = (s_, k_) => { const zf = (1 + (k_.zoom - 1) * f) * skalaMaju(k_, z); return [(s_.x - CX - k_.x * f) * zf, (s_.y - CY - k_.y * f) * zf, zf * s_.skala]; };
   const p1 = pos(st, kam), p0 = pos(lalu, kamLalu || kam), geser_ = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) + Math.abs(p1[2] - p0[2]) * Math.max(w0, h0) * uk.s * .5 + Math.abs(st.putar - lalu.putar) * Math.max(w0, h0) * uk.s * .008;
   let n = L.blurGerak === false || L.pola ? 1 : Math.max(1, Math.min(MOMEN_AKTIF ? 28 : 9, Math.round(geser_ / (MOMEN_AKTIF ? 7 : 9))));
   if (L.rig) n = Math.min(n, 4);
@@ -1457,11 +1630,30 @@ function gambarLapis(c, a, L, t, kam, kamLalu) {
     if (L._sembunyi) { c.restore(); continue; }
     c.globalAlpha = s.alfa * (sInd ? sInd.alfa : 1) * (n === 1 ? 1 : 1 / (i + 1)) ;
     if (L.campur) c.globalCompositeOperation = L.campur;
-    lukisIsi(c, L, a, t, s, uk.s * s.skala * (1 + (kam.zoom - 1) * f));
+    FILTER_LAPIS = L._redup > .01 ? `brightness(${(1 - L._redup).toFixed(3)}) saturate(${(1 - L._redup * .5).toFixed(3)})` : ''; if (FILTER_LAPIS) c.filter = FILTER_LAPIS;
+    try { lukisIsi(c, L, a, t, s, uk.s * s.skala * (1 + (kam.zoom - 1) * f) * skalaMaju(kam, z)); } finally { FILTER_LAPIS = ''; }
     c.restore();
     L._dicatat = true;
   }
   L._dicatat = false;
+}
+
+/* Kolase 1.6 — kedalaman bidang (AE: Depth of Field kamera, fokus pada satu lapisan, Blur Level 150) + tarik fokus.
+   adegan.fokus: { z: 1.6 | lapis: 'id', kuat: 14, redup: 0, jarak: 0 } atau keyframe [[t, { z, kuat, redup }, ease], ...] (rack focus).
+   Kabur tiap lapisan = kuat × |1/d − 1/d_fokus| (d = jarak ke kamera, ikut dolly 'maju'); redup = gelapkan lapisan di luar fokus
+   (AE: Tritone di belakang lapisan utama) supaya mata tertuju ke bidang fokus. */
+let FILTER_LAPIS = '';
+const tambahFilter = s => (FILTER_LAPIS ? ((s && s !== 'none' ? s + ' ' : '') + FILTER_LAPIS) : s);
+function fokusAdegan(a, t, z) {
+  const o = a.fokus; if (!o) return null;
+  let v = Array.isArray(o) ? kunci(t, o.map(([tt, x, e]) => [tLapis(a, tt), Object.assign({}, x), e])) : o;
+  if (!v) return null;
+  let zf = v.z;
+  if (zf === undefined && v.lapis) { const L = a.lapis.find(q => q.id === v.lapis); zf = L ? L.z ?? 1 : 1; }
+  if (zf === undefined) zf = 1;
+  const kam = a._kamFokus || { maju: 0 }, d = Math.max(.05, jarakZ(z) - (kam.maju || 0)), df = Math.max(.05, jarakZ(zf) - (kam.maju || 0));
+  const beda = Math.max(0, Math.abs(1 / d - 1 / df) - (v.jarak ?? 0)), blur = Math.min(48, (v.kuat ?? 14) * beda);
+  return { blur, redup: jepit((v.redup ?? 0) * Math.min(1, beda * 1.6)) };
 }
 
 /* ------------------------------------------------------------- satu adegan */
@@ -1469,7 +1661,7 @@ function gambarAdegan(c, a, t) {
   c.setTransform(SK, 0, 0, SK, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
   c.fillStyle = P.gelap; c.fillRect(0, 0, W, H);
   const T = a.mulai + t, kam = aktifKamera(a, t, T), kamLalu = aktifKamera(a, t - .9 / FPS, T - .9 / FPS);
-  MOMEN_AKTIF = momen(a, t).aktif;
+  MOMEN_AKTIF = momen(a, t).aktif; a._kamFokus = kam;
   const latarA = a.latar || TM.latar; // tema boleh membawa latar bawaan (editorial, kartu)
   if (latarA) { // latar pola ikut blur gerak saat kamera melesat
     const f0 = faktorZ(0), gs = Math.hypot((kam.x - kamLalu.x) * f0, (kam.y - kamLalu.y) * f0) + Math.abs(kam.zoom - kamLalu.zoom) * f0 * H * .6 + Math.abs(kam.putar - kamLalu.putar) * f0 * H * .012;
@@ -1484,13 +1676,38 @@ function gambarAdegan(c, a, t) {
   c.setTransform(SK, 0, 0, SK, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
   MOMEN_AKTIF = false;
 }
+/* 1.6 kabur di titik potong (AE "Blur Transition": Adjustment Layer Gaussian Blur 0 → 50 → 0, 3 bingkai tiap sisi, di SEMUA potongan).
+   KONFIG.kaburPotong: true | { kuat: 22 (px), bingkai: 3 }; potong cocok 'samakan' selalu memakainya (lebih tipis) kecuali kaburPotong: false. */
+function kaburPotong(a, t) {
+  const kp = K.kaburPotong ?? (K.sinematik ? true : undefined), b = A[a.i + 1], sam = x => x && x.masuk === 'samakan';
+  if (kp === false || (!kp && !sam(a) && !sam(b))) return 0;
+  const o = kp && typeof kp === 'object' ? kp : {}, kuat = o.kuat ?? (kp ? 22 : 14), n = (o.bingkai ?? (kp ? 3 : 2)) / FPS;
+  let v = 0;
+  if (a.i > 0 && (kp || sam(a)) && t < n) v = Math.max(v, 1 - t / n);
+  if (b && (kp || sam(b)) && a.d - t < n) v = Math.max(v, 1 - (a.d - t) / n);
+  return kuat * E.inOutSine(jepit(v));
+}
 function gambarAdeganKabur(c, a, t) { // + kabur lensa di sekitar titik potong bermomentum (adegan baru mulai tidak fokus)
-  const b = momen(a, t).blur;
+  const b = Math.max(momen(a, t).blur, kaburPotong(a, t));
   if (b < .6) { gambarAdegan(c, a, t); return; }
   const x = cK.getContext('2d'); gambarAdegan(x, a, t);
   const Wd = c.canvas.width, Hd = c.canvas.height, m = b * SK * 2;
   c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.filter = `blur(${(b * SK).toFixed(1)}px)`; c.drawImage(cK, -m, -m, Wd + m * 2, Hd + m * 2); c.restore();
   c.setTransform(SK, 0, 0, SK, 0, 0);
+}
+/* 1.7 pola bayangan (gobo) dibuat sekali: 'jendela' (kaca terang, kusen gelap), 'tirai' (kerai), 'daun' (dedaunan) */
+const BAYANG = {};
+function polaBayangan(e) {
+  const jenis = e.pola || 'jendela', kunciB = jenis + (e.lembut ?? 26) + (e.jarak ?? 1); if (BAYANG[kunciB]) return BAYANG[kunciB];
+  const w = Math.round(Math.hypot(W, H) * 1.15 * SK), h = w, cv = Object.assign(document.createElement('canvas'), { width: w, height: h }), x = cv.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.filter = `blur(${((e.lembut ?? 26) * SK).toFixed(1)}px)`; x.fillStyle = '#4b4b4b';
+  const jr = (e.jarak ?? 1) * SK;
+  if (jenis === 'tirai') { for (let y = 0; y < h; y += 70 * jr) x.fillRect(0, y, w, 30 * jr); }
+  else if (jenis === 'daun') { for (let i = 0; i < 140; i++) { const px = acak(i * 3.1) * w, py = acak(i * 5.7) * h * .6, r = (30 + acak(i * 7.3) * 70) * SK; x.save(); x.translate(px, py); x.rotate(acak(i) * 6.3); x.beginPath(); x.ellipse(0, 0, r, r * .45, 0, 0, 7); x.fill(); x.restore(); } }
+  else { x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; x.fillStyle = '#000'; const pw = 300 * jr, ph = 420 * jr, ks = 46 * jr;
+    for (let i = -1; i < 3; i++) for (let j = -1; j < 3; j++) x.fillRect(w / 2 - pw + i * (pw + ks), h / 2 - ph + j * (ph + ks), pw, ph);
+    x.globalCompositeOperation = 'source-over'; }
+  return (BAYANG[kunciB] = cv);
 }
 function efekAdegan(c, a, e, t) {
   const t0 = tLapis(a, e.t ?? 0), t1 = e.akhir !== undefined ? tLapis(a, e.akhir) : Infinity, Wd = c.canvas.width, Hd = c.canvas.height;
@@ -1500,6 +1717,22 @@ function efekAdegan(c, a, e, t) {
     c.save(); c.globalCompositeOperation = 'screen'; const gr = c.createRadialGradient(px, py, 0, px, py, R); gr.addColorStop(0, alfa(e.warna || '#fff6e2', .95 * k)); gr.addColorStop(.22, alfa(e.warna || '#ffd59a', .55 * k)); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, Wd, Hd);
     c.strokeStyle = '#fff'; c.lineCap = 'round'; const nS = e.sinar ?? 16; for (let i = 0; i < nS; i++) { const ang = i / nS * Math.PI * 2 + acak(i) * .35, len = R * (.5 + acak(i + 3) * .9); c.globalAlpha = .5 * k * (.5 + acak(i + 9) * .5); c.lineWidth = (2 + acak(i + 7) * 7) * SK; c.beginPath(); c.moveTo(px, py); c.lineTo(px + Math.cos(ang) * len, py + Math.sin(ang) * len); c.stroke(); }
     c.restore(); } return; }
+  if (e.jenis === 'hantam') { const s = t - t0, lm = e.lama ?? 1.2; if (s >= 0 && s < lm) {
+    // 1.6 (AE "Impact Effect": Adjustment Layer Motion Tile + Turbulent Displace + Directional Blur, solid jingga Soft Light 5 bingkai)
+    const kuat = e.kuat ?? 1, dy = Math.round(HENTAK(s) * 40 * kuat * SK), dx = Math.round(HENTAK(s + .05) * 8 * kuat * SK * (acak(t0 * 7.7) > .5 ? 1 : -1));
+    const liuk = (e.liuk ?? 1) * kuat * 32 * Math.exp(-3.4 * s) * (1 - s / lm), arahB = (e.blur ?? 55) * kuat * Math.exp(-7 * s);
+    const x2 = cT.getContext('2d'); x2.setTransform(1, 0, 0, 1, 0, 0); x2.globalAlpha = 1; x2.globalCompositeOperation = 'copy'; x2.drawImage(c.canvas, 0, 0); x2.globalCompositeOperation = 'source-over';
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    const iris = Math.max(4, Math.round(10 * SK)), evo = s * 2.4 + t0 * 1.7, nB = arahB > 3 ? Math.min(8, Math.ceil(arahB * SK / 7)) : 1;
+    for (let b = 0; b < nB; b++) { const oy = nB === 1 ? 0 : (b / (nB - 1) - .5) * arahB * SK; c.globalAlpha = 1 / (b + 1);
+      if (liuk > .6) for (let y = 0; y < Hd; y += iris) c.drawImage(cT, 0, y, Wd, iris, dx + derau(y / (400 * SK) * 2.6 + evo) * liuk * SK, y + dy + oy, Wd, iris);
+      else c.drawImage(cT, dx, dy + oy); }
+    c.globalAlpha = 1; // Mirror Edges: pinggir yang terbuka diisi cerminan, bukan hitam
+    if (dy > 0) { c.save(); c.translate(0, dy); c.scale(1, -1); c.drawImage(cT, 0, 0, Wd, dy, dx, 0, Wd, dy); c.restore(); }
+    else if (dy < 0) { c.save(); c.translate(0, Hd + dy); c.scale(1, -1); c.drawImage(cT, 0, Hd + dy, Wd, -dy, dx, dy, Wd, -dy); c.restore(); }
+    const fl = 1 - s / (e.lamaKilat ?? 5 / FPS); if (fl > 0 && e.warna !== false) { c.globalAlpha = fl * (e.kuatKilat ?? 1); c.globalCompositeOperation = 'soft-light'; c.fillStyle = e.warna || '#ff7a1a'; c.fillRect(0, 0, Wd, Hd); c.globalCompositeOperation = 'screen'; c.globalAlpha = fl * .22 * (e.kuatKilat ?? 1); c.fillRect(0, 0, Wd, Hd); }
+    c.restore(); } return; }
+  if (e.jenis === 'negatif') { const q = (t - t0) / (e.lama ?? 1.5 / FPS); if (q >= 0 && q < 1) { c.save(); c.globalCompositeOperation = 'difference'; c.globalAlpha = e.kuat ?? 1; c.fillStyle = '#fff'; c.fillRect(0, 0, Wd, Hd); c.restore(); } return; } // 1.7 Invert 1 bingkai saat hentakan
   if (e.jenis === 'kilat') { const q = (t - t0) / (e.lama ?? .3); if (q < 1) { c.save(); c.globalAlpha = Math.pow(1 - q, 1.6) * (e.kuat ?? .9); c.fillStyle = e.warna || '#fff'; c.fillRect(0, 0, Wd, Hd); c.restore(); } return; }
   // --- efek sekali jalan (gaya animasi-html, ditulis ulang): cahaya bocor, film terbakar, glitch, garis gerak ---
   if (e.jenis === 'cahaya') { const q = (t - t0) / (e.lama ?? 1.4); if (q >= 0 && q < 1) { // light leak menyapu layar
@@ -1536,6 +1769,13 @@ function efekAdegan(c, a, e, t) {
         c.globalAlpha = k * (g === 'kunang' ? Math.max(0, Math.sin(T_ * (1 + r4 * 2) + i * 2)) : .25 + .6 * Math.abs(Math.sin(T_ * (.5 + r4) + i))) * (e.kuat ?? 1);
         c.fillStyle = e.warna || (g === 'kunang' ? '#ffe28a' : g === 'abu' ? '#9c948a' : '#fffaf0'); if (g === 'kunang') { c.shadowColor = c.fillStyle; c.shadowBlur = 14 * SK; }
         c.beginPath(); c.arc(x * SK, y * SK, uk * SK, 0, 7); c.fill(); c.shadowBlur = 0;
+      } else if (g === 'uang' || g === 'kertas') { // 1.7 lembaran jatuh berputar (overlay uang AE): sebagian besar dekat lensa + kabur
+        const dekat = r4 > .82, sk = dekat ? 2.6 + r3 * 1.6 : .7 + r3 * .7, y = ((r2 * (H + 600) + T_ * (dekat ? 900 : 380 + r3 * 260)) % (H + 600)) - 300, x = r1 * W + Math.sin(T_ * (1 + r4) + i) * 90;
+        c.save(); c.translate(x * SK, y * SK); c.rotate(T_ * (1.2 + r3 * 2) * (r1 > .5 ? 1 : -1) + i); c.scale(SK * sk, SK * sk * Math.cos(T_ * (2 + r4 * 3) + i * 1.7)); c.globalAlpha = k * (dekat ? .55 : .9) * (e.kuat ?? 1);
+        if (dekat) c.filter = 'blur(6px)';
+        if (g === 'uang') { c.fillStyle = e.warna || '#b9c6a8'; c.fillRect(-60, -27, 120, 54); c.strokeStyle = 'rgba(40,70,40,.55)'; c.lineWidth = 2; c.strokeRect(-54, -21, 108, 42); c.fillStyle = 'rgba(40,70,40,.45)'; c.beginPath(); c.ellipse(0, 0, 14, 17, 0, 0, 7); c.fill(); }
+        else { c.fillStyle = e.warna || '#f4f1ea'; c.fillRect(-40, -52, 80, 104); c.fillStyle = 'rgba(40,40,40,.25)'; for (let l = 0; l < 6; l++) c.fillRect(-30, -40 + l * 14, 60 - (l % 3) * 12, 4); }
+        c.restore();
       } else if (g === 'hujan') { const x = ((r1 * W + T_ * 140) % W), y = ((r2 * H + T_ * (1500 + r3 * 600)) % H); c.globalAlpha = .4 * k; c.strokeStyle = e.warna || 'rgba(220,235,255,.8)'; c.lineWidth = 2.4 * SK; c.beginPath(); c.moveTo(x * SK, y * SK); c.lineTo((x - 12) * SK, (y + 52) * SK); c.stroke(); }
       else if (g === 'gelembung') { const y = H - ((T_ * (50 + r3 * 80) + r2 * H) % (H + 80)), x = r1 * W + Math.sin(T_ * 2 + i) * 18; c.globalAlpha = .55 * k; c.strokeStyle = e.warna || 'rgba(230,248,255,.8)'; c.lineWidth = 2.5 * SK; c.beginPath(); c.arc(x * SK, y * SK, (6 + r4 * 18) * SK, 0, 7); c.stroke(); }
       else if (g === 'konfeti' || g === 'koin') { const ts = tt - r4 * .4; if (ts < 0) continue; const [ox, oy] = e.dari || [W / 2, H * .45], sud = -Math.PI / 2 + (r1 - .5) * 2.4, v = 900 + r2 * 1200, x = ox + Math.cos(sud) * v * ts * .9, y = oy + Math.sin(sud) * v * ts + 1600 * ts * ts; if (y > H + 60) continue;
@@ -1562,8 +1802,12 @@ function efekAdegan(c, a, e, t) {
       c.save(); c.translate(x, y); c.scale(1, ry / rx); const g = c.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, alfa(e.warna || '#e9edf2', .32)); g.addColorStop(1, alfa(e.warna || '#e9edf2', 0)); c.globalAlpha = k * (e.kuat ?? .8); c.fillStyle = g; c.fillRect(-rx, -rx, rx * 2, rx * 2); c.restore(); }
     c.restore();
   } else if (e.jenis === 'kerucut') { // kerucut cahaya lampu dari atas + genangan cahaya di dasar
-    const [ax, ay] = e.titik ? [e.titik[0] * SK, e.titik[1] * SK] : [Wd / 2, -40 * SK], sud = (e.sudut ?? 28) * Math.PI / 180, pj = (e.panjang ?? 1.1) * Hd, kuat = (e.kuat ?? .55) * k, wr = e.warna || '#fff4e0', rr = Math.tan(sud) * pj;
+    // 1.6: ayun (AE: lampu gantung berayun, rotasi ±10° + loopOut, Influence 40%) + kedip (lampu tua berkedip)
+    const T_ = a.mulai + t, ay_ = e.ayun ? (e.ayun === true ? { sudut: 10, periode: 2.7 } : Object.assign({ sudut: 10, periode: 2.7 }, e.ayun)) : null, kd = e.kedip ? (e.kedip === true ? { kuat: .4, laju: 8 } : typeof e.kedip === 'number' ? { kuat: e.kedip, laju: 8 } : e.kedip) : null;
+    const [ax, ay] = e.titik ? [e.titik[0] * SK, e.titik[1] * SK] : [Wd / 2, -40 * SK], sud = (e.sudut ?? 28) * Math.PI / 180, pj = (e.panjang ?? 1.1) * Hd, wr = e.warna || '#fff4e0', rr = Math.tan(sud) * pj;
+    const kuat = (e.kuat ?? .55) * k * (kd ? Math.max(0, 1 - (kd.kuat ?? .4) * Math.max(0, derau(T_ * (kd.laju ?? 8) + 5.3)) * (acak(Math.floor(T_ * (kd.laju ?? 8))) > .55 ? 1.6 : .6)) : 1);
     c.save(); if (e.gelap) { c.globalAlpha = e.gelap * k; c.fillStyle = '#000'; c.fillRect(0, 0, Wd, Hd); c.globalAlpha = 1; }
+    if (ay_) { c.translate(ax, ay); c.rotate(ay_.sudut * Math.PI / 180 * fe('ae:40,40')(.5 + .5 * Math.sin(T_ / ay_.periode * Math.PI * 2 + (ay_.fase ?? 0) * 6.283)) * 2 - ay_.sudut * Math.PI / 180); c.translate(-ax, -ay); }
     c.globalCompositeOperation = 'screen'; c.filter = `blur(${(26 * SK).toFixed(1)}px)`;
     const g = c.createLinearGradient(ax, ay, ax, ay + pj); g.addColorStop(0, alfa(wr, .8 * kuat)); g.addColorStop(1, alfa(wr, .06 * kuat)); c.fillStyle = g;
     c.beginPath(); c.moveTo(ax - 10 * SK, ay); c.lineTo(ax + 10 * SK, ay); c.lineTo(ax + rr, ay + pj); c.lineTo(ax - rr, ay + pj); c.closePath(); c.fill();
@@ -1586,6 +1830,10 @@ function efekAdegan(c, a, e, t) {
   else if (e.jenis === 'lensa') { const r = (e.r ?? .44) * Math.min(Wd, Hd) * (1 + (1 - k) * 1.4), [px, py] = e.titik ? [e.titik[0] * SK, e.titik[1] * SK] : [Wd / 2, Hd * .45];
     c.save(); const g = c.createRadialGradient(px, py, r * .9, px, py, r * 1.06); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.97)'); c.fillStyle = g; c.beginPath(); c.rect(0, 0, Wd, Hd); c.fill(); c.restore(); }
   else if (e.jenis === 'gelap') { c.save(); c.globalAlpha = k * (e.kuat ?? .5); c.fillStyle = '#000'; c.fillRect(0, 0, Wd, Hd); c.restore(); }
+  else if (e.jenis === 'bayangan') { // 1.7 bayangan jendela/tirai/daun (gobo) di atas seluruh adegan, mode Multiply, bergeser pelan
+    const pl = polaBayangan(e), T_ = a.mulai + t, gx = Math.sin(T_ * (e.laju ?? .22)) * (e.geser ?? 26) * SK, gy = Math.cos(T_ * (e.laju ?? .22) * .7) * (e.geser ?? 26) * .5 * SK;
+    c.save(); c.globalCompositeOperation = 'multiply'; c.globalAlpha = k * (e.kuat ?? .55); c.translate(Wd / 2 + gx, Hd / 2 + gy); c.rotate((e.sudut ?? -18) * Math.PI / 180); c.drawImage(pl, -pl.width / 2, -pl.height / 2); c.restore();
+  }
 }
 
 /* ------------------------------------------------------------- perpindahan adegan (bermotivasi gerak) */
@@ -1600,6 +1848,9 @@ const titikTr = (o, c) => (o && o.titik ? [o.titik[0] * SK, o.titik[1] * SK] : [
 function bayangKartu(c, x, y, w, h, al) { c.save(); c.globalAlpha = al; c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 50 * SK; c.shadowOffsetY = 18 * SK; c.fillStyle = '#000'; c.fillRect(x, y, w, h); c.restore(); }
 const TRANSISI = {
   potong: { lama: 0 },
+  // 1.6 potong cocok (match cut): potong keras tetapi benda berbentuk sama (bulan → bulan, roda → jam) menempati tempat yang sama;
+  // kamera adegan baru dijajarkan otomatis (samakanKamera) + kabur sesaat di titik potong. Tidak dihitung potong keras.
+  samakan: { lama: 0, sfx: 'swish', sebelum: .16 },
   lebur: { lama: .4, f: (c, A_, B_, p) => { salin(c, A_); salin(c, B_, E.inOutSine(p)); } },
   // glitch (gaya animasi-html): irisan bergeser + pisah warna, ganti adegan di tengah
   glitch: { lama: .36, sfx: 'glitch', f: (c, A_, B_, p) => {
@@ -1784,9 +2035,19 @@ const GRADE_DASAR = {
   'arsip-pop': { tint: '#efe2c6', kuat: .06, saturasi: 1, halftone: .05, grain: .1, vinyet: .48, debu: .15, garis: 0, kontras: .2 },
   'kaca-gradien': { tint: '#ffffff', kuat: 0, saturasi: 1, halftone: 0, grain: .025, vinyet: .12, debu: 0, garis: 0, kontras: .05 },
   'panggung-korporat': { tint: '#e9ecef', kuat: .05, saturasi: .9, halftone: 0, grain: .06, vinyet: .42, debu: .05, garis: 0, kontras: .2 },
-  'diorama-kreator': { tint: '#f3e2cc', kuat: .05, saturasi: 1.02, halftone: 0, grain: .05, vinyet: .55, debu: .1, garis: 0, kontras: .18 }
+  'diorama-kreator': { tint: '#f3e2cc', kuat: .05, saturasi: 1.02, halftone: 0, grain: .05, vinyet: .55, debu: .1, garis: 0, kontras: .18 },
+  'berkas-rahasia': { tint: '#a9b8cc', kuat: .08, saturasi: .9, halftone: 0, grain: .08, vinyet: .5, debu: .12, garis: 0, kontras: .2,
+                      nada: { gelap: '#1d3a5f', kuat: .26 }, angkat: .05, mekar: { kuat: .3, radius: 220, ambang: .74 }, tepiKabur: .9, kedip: 1 },
+  'kertas-bayang': { tint: '#efe9df', kuat: .04, saturasi: .82, halftone: 0, grain: .06, vinyet: .28, debu: .04, garis: 0, kontras: .1, tepiKabur: .65, kedip: .6 }
 };
-const GRADE = Object.assign({}, GRADE_DASAR[typeof K.grade === 'string' ? K.grade : TM.grade] || GRADE_DASAR.arsip, typeof K.grade === 'object' ? K.grade : {});
+/* 1.6 paket sinematik (1 Des 2026, pengguna: "gunakan teknik seperti video uji di setiap jenis video"): KONFIG.sinematik: true
+   memasang finishing tutorial AE di tema apa pun (glow, hitam diangkat, tepi kabur, kedip) + kabur di tiap potongan; kadar menyesuaikan
+   tema: tema terang/bersih lebih tipis. Nilai yang sudah ada di tema/grade sendiri tetap menang. Objek = timpa per kunci. */
+const TEMA_TERANG = ['kaca-gradien', 'editorial', 'kartu', 'tv', 'arsip-pop', 'piksel-kertas', 'kertas-bayang'];
+const SINEMATIK = K.sinematik ? Object.assign(TEMA_TERANG.includes(K.tema)
+  ? { mekar: { kuat: .14, radius: 180, ambang: .82 }, tepiKabur: .35, kedip: .5, angkat: .02 }
+  : { mekar: { kuat: .26, radius: 220, ambang: .76 }, tepiKabur: .75, kedip: 1, angkat: .04, nada: { gelap: '#1d3a5f', kuat: .14 } }, typeof K.sinematik === 'object' ? K.sinematik : {}) : {};
+const GRADE = Object.assign({}, SINEMATIK, GRADE_DASAR[typeof K.grade === 'string' ? K.grade : TM.grade] || GRADE_DASAR.arsip, typeof K.grade === 'object' ? K.grade : {});
 function efekAkhir(c, T) {
   const Wd = KANVAS.width, Hd = KANVAS.height, a = A[adeganDi(T)], gr = Object.assign({}, GRADE, (a && a.grade) || {});
   c.save();
@@ -1794,6 +2055,12 @@ function efekAkhir(c, T) {
   else if (gr.saturasi > 1.001) { const tx = cT.getContext('2d'); tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalAlpha = 1; tx.globalCompositeOperation = 'copy'; tx.drawImage(c.canvas, 0, 0); tx.globalCompositeOperation = 'source-over'; c.globalCompositeOperation = 'copy'; c.filter = `saturate(${gr.saturasi})`; c.drawImage(cT, 0, 0); c.filter = 'none'; c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1; }
   if (gr.kontras > 0) { const tx = cT.getContext('2d'); tx.setTransform(1, 0, 0, 1, 0, 0); tx.globalAlpha = 1; tx.globalCompositeOperation = 'copy'; tx.drawImage(c.canvas, 0, 0); tx.globalCompositeOperation = 'source-over'; c.globalCompositeOperation = 'soft-light'; c.globalAlpha = Math.min(1, gr.kontras * 2); c.drawImage(cT, 0, 0); }
   if (gr.kuat > 0) { c.globalCompositeOperation = 'soft-light'; c.globalAlpha = Math.min(1, gr.kuat * 2.2); c.fillStyle = gr.tint; c.fillRect(0, 0, Wd, Hd); c.globalCompositeOperation = 'multiply'; c.globalAlpha = gr.kuat * .45; c.fillRect(0, 0, Wd, Hd); }
+  c.restore(); c.save();
+  // ── 1.6 finishing (tutorial AE "Destroying the Moon": Lumetri Curves, Creative shadow tint, Glow, Gaussian tepi, Brightness wiggle) ──
+  if (gr.nada) finishingNada(c, gr.nada, Wd, Hd);       // bayangan berwarna (biru dingin) tanpa menyentuh sorotan
+  if (gr.angkat > 0) { c.globalCompositeOperation = 'screen'; c.globalAlpha = Math.min(1, gr.angkat); c.fillStyle = gr.warnaAngkat || '#3c3f45'; c.fillRect(0, 0, Wd, Hd); } // Curves: hitam diangkat sedikit (filmis)
+  if (gr.mekar) finishingMekar(c, gr.mekar, Wd, Hd);     // Glow: bagian terang memancar (lampu, bulan, judul putih)
+  c.restore(); c.save();
   if (gr.halftone > 0) {
     if (!HALFTONE) { const j = Math.max(4, Math.round(7 * SK)), t = document.createElement('canvas'); t.width = t.height = j * 2; const x = t.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, j * 2, j * 2); x.fillStyle = '#000'; [[0, 0], [j, j], [j * 2, 0], [0, j * 2], [j * 2, j * 2]].forEach(([px, py]) => { x.beginPath(); x.arc(px, py, j * .36, 0, 7); x.fill(); }); HALFTONE = t; }
     c.globalCompositeOperation = 'soft-light'; c.globalAlpha = gr.halftone * 2.2; c.fillStyle = c.createPattern(HALFTONE, 'repeat'); c.fillRect(0, 0, Wd, Hd);
@@ -1806,10 +2073,45 @@ function efekAkhir(c, T) {
     if (!VINYET || VINYET.width !== Wd) { VINYET = buatKanvas(); const v = VINYET.getContext('2d'), g = v.createRadialGradient(Wd / 2, Hd * .47, Math.min(Wd, Hd) * .32, Wd / 2, Hd * .5, Math.hypot(Wd, Hd) * .58); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)'); v.fillStyle = g; v.fillRect(0, 0, Wd, Hd); }
     c.save(); c.globalAlpha = gr.vinyet; c.drawImage(VINYET, 0, 0); c.restore();
   }
+  if (gr.tepiKabur) finishingTepi(c, gr.tepiKabur, Wd, Hd);
   if (gr.grain > 0) {
     const tile = TEKSTUR.grain[BINGKAI % 4]; c.save(); c.globalAlpha = gr.grain; c.globalCompositeOperation = 'overlay';
     const pola = c.createPattern(tile, 'repeat'); c.translate(-Math.floor(acak(BINGKAI) * 256), -Math.floor(acak(BINGKAI + 5) * 256)); c.fillStyle = pola; c.fillRect(0, 0, Wd + 256, Hd + 256); c.restore();
   }
+  if (gr.kedip) { const v = derau(T * 5 + 3.3) * (gr.kedip === true ? 1 : gr.kedip) * .045; // Brightness = wiggle(5,5)
+    if (Math.abs(v) > .002) { c.save(); c.globalAlpha = Math.min(.3, Math.abs(v)); c.fillStyle = v > 0 ? '#ffffff' : '#000000'; c.globalCompositeOperation = v > 0 ? 'soft-light' : 'multiply'; c.fillRect(0, 0, Wd, Hd); if (v < 0) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = Math.min(.2, -v * .6); c.fillRect(0, 0, Wd, Hd); } c.restore(); } }
+}
+/* kanvas bantu finishing 1.6 (dibuat sekali per ukuran) */
+const FIN = {};
+function kanvasFin(nama, w, h) { const k = FIN[nama]; if (k && k.width === w && k.height === h) return k; return (FIN[nama] = Object.assign(document.createElement('canvas'), { width: Math.max(1, w), height: Math.max(1, h) })); }
+function salinFin(nama, c, w, h, filter) { const k = kanvasFin(nama, w, h), x = k.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = 'copy'; x.filter = filter || 'none'; x.drawImage(c.canvas, 0, 0, w, h); x.filter = 'none'; x.globalCompositeOperation = 'source-over'; return k; }
+/* nada: { gelap: '#1d3a5f', kuat: .35 } — daerah gelap diberi warna (Lumetri Creative › Shadow Tint, Magic Bullet Duotone) */
+function finishingNada(c, o, Wd, Hd) {
+  const g = typeof o === 'object' ? o : { kuat: +o || .3 }, w = Math.round(Wd / 4), h = Math.round(Hd / 4);
+  const m = salinFin('nada', c, w, h, 'grayscale(1) invert(1) contrast(1.6) brightness(.9)'), x = m.getContext('2d'); // topeng: terang di bayangan
+  x.globalCompositeOperation = 'multiply'; x.fillStyle = g.gelap || '#1d3a5f'; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'source-over';
+  c.globalCompositeOperation = 'screen'; c.globalAlpha = Math.min(1, g.kuat ?? .3); c.drawImage(m, 0, 0, Wd, Hd);
+  if (g.terang) { const n = salinFin('nada2', c, w, h, 'grayscale(1) contrast(2.2) brightness(.8)'), y = n.getContext('2d'); y.globalCompositeOperation = 'multiply'; y.fillStyle = g.terang; y.fillRect(0, 0, w, h); y.globalCompositeOperation = 'source-over';
+    c.globalCompositeOperation = 'soft-light'; c.globalAlpha = Math.min(1, (g.kuatTerang ?? g.kuat ?? .3) * 1.4); c.drawImage(n, 0, 0, Wd, Hd); }
+}
+/* mekar: kuat | { kuat: .35, radius: 200, ambang: .72 } — Glow AE (threshold ±70–90%, radius 200–300) */
+function finishingMekar(c, o, Wd, Hd) {
+  const g = typeof o === 'object' ? o : { kuat: +o || .35 }, sk = 6, w = Math.round(Wd / sk), h = Math.round(Hd / sk), a = jepit(g.ambang ?? .72, .2, .98), kc = 6, b = (.5 - .5 / kc) / a;
+  salinFin('mekar', c, w, h, `brightness(${b.toFixed(3)}) contrast(${kc})`);
+  const k2 = kanvasFin('mekar2', w, h), x = k2.getContext('2d'), r = (g.radius ?? 200) * SK / sk / 3;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'copy'; x.filter = `blur(${r.toFixed(1)}px)`; x.drawImage(FIN.mekar, 0, 0); x.filter = 'none'; x.globalCompositeOperation = 'source-over';
+  c.globalCompositeOperation = 'screen'; c.globalAlpha = Math.min(1, g.kuat ?? .35); c.drawImage(k2, 0, 0, Wd, Hd);
+  if (g.inti !== false) { c.globalAlpha = Math.min(1, (g.kuat ?? .35) * .6); c.drawImage(FIN.mekar, 0, 0, Wd, Hd); } // inti tipis (Fast Box Blur 5)
+}
+/* tepiKabur: kuat | { kuat: 1, blur: 20, lebar: .35 } — Gaussian Blur 20 + mask elips Subtract feather 300: pinggir bingkai lembut seperti lensa tua */
+function finishingTepi(c, o, Wd, Hd) {
+  const g = typeof o === 'object' ? o : { kuat: +o || 1 }, sk = 4, w = Math.round(Wd / sk), h = Math.round(Hd / sk);
+  salinFin('tepi', c, w, h, `blur(${((g.blur ?? 20) * SK / sk).toFixed(1)}px)`);
+  let mk = FIN.topengTepi; const kunciM = `${Wd}x${Hd}x${g.lebar ?? .35}`;
+  if (!mk || mk._k !== kunciM) { mk = FIN.topengTepi = Object.assign(document.createElement('canvas'), { width: w, height: h, _k: kunciM }); const x = mk.getContext('2d'), R = Math.hypot(w, h) / 2;
+    x.translate(w / 2, h / 2); x.scale(1, h / w); const gg = x.createRadialGradient(0, 0, R * (1 - (g.lebar ?? .35)) * w / Math.hypot(w, h), 0, 0, w * .62); gg.addColorStop(0, 'rgba(0,0,0,0)'); gg.addColorStop(1, 'rgba(0,0,0,1)'); x.fillStyle = gg; x.fillRect(-w, -h * 2, w * 2, h * 4); }
+  const e = kanvasFin('tepi2', w, h), x = e.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'copy'; x.drawImage(FIN.tepi, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(mk, 0, 0); x.globalCompositeOperation = 'source-over';
+  c.save(); c.globalAlpha = Math.min(1, g.kuat ?? 1); c.drawImage(e, 0, 0, Wd, Hd); c.restore();
 }
 
 /* ------------------------------------------------------------- subtitle pil (frasa 1–3 kata, pil gelap kecil) */
@@ -1917,7 +2219,7 @@ function semuaSfx() {
       if (o && o.notif && COCOK && COCOK['benda.notif'] && L.sfx !== false) { const tn = a.mulai + tLapis(a, o.notif.t ?? .3) + .2, p = COCOK['benda.notif'], q = typeof p === 'string' ? { berkas: p } : p; ev.push({ berkas: q.berkas, vol: (q.vol ?? 1) * .6, t: tn + .1, puncak: true, muncul: true, pk: tn + .1 }); }
       if (o && o.jenis === 'papan' && o.teks) ev.push({ t: a.mulai + tLapis(a, o.t ?? L.t), jenis: 'ketik', vol: .35, lama: o.lama ?? Math.max(.4, o.teks.length * .045) });
     });
-    const sfxEfek = { kilat: 'kamera', kilau: 'boom', glitch: 'glitch', bakar: 'whoosh', garis: 'whoosh', cahaya: 'riser' };
+    const sfxEfek = { kilat: 'kamera', kilau: 'boom', glitch: 'glitch', bakar: 'whoosh', garis: 'whoosh', cahaya: 'riser', hantam: 'impact' };
     (a.efek || []).forEach(e => { if (oto && sfxEfek[e.jenis] && e.sfx !== false) { const te = a.mulai + tLapis(a, e.t); ev.push({ t: te, jenis: e.sfx || sfxEfek[e.jenis], vol: e.jenis === 'cahaya' ? .35 : .7, lama: e.jenis === 'cahaya' ? .9 : undefined, peran: 'efek.' + e.jenis, titik: e.jenis === 'cahaya' ? te + .9 : te }); } });
   });
   (K.sfx || []).forEach(e => { const tt = w(e.t); if (tt !== undefined) ev.push(Object.assign({}, e, { t: tt })); });
@@ -2163,7 +2465,7 @@ const MP4 = (() => {
 /* ------------------------------------------------------------- ekspor MP4 (WebCodecs, bingkai demi bingkai) */
 async function pilihKodekVideo(fps, bitrate) {
   const daftar = fps > 30 ? ['avc1.64002A', 'avc1.640033', 'avc1.4D002A', 'avc1.42002A'] : ['avc1.640028', 'avc1.640032', 'avc1.4D0028', 'avc1.42E028', 'avc1.42001F'];
-  for (const codec of daftar) for (const hw of ['prefer-hardware', 'no-preference', 'prefer-software']) {
+  for (const codec of daftar) for (const hw of (K.encoderPerangkatKeras ? ['prefer-hardware', 'no-preference', 'prefer-software'] : ['prefer-software'])) { // encoder perangkat keras H.264 Chrome crash di PC ini (AMD Vega, 2 Des 2026); perangkat lunak dulu, sama dengan motion-desain
     const cfg = { codec, width: W, height: H, bitrate, framerate: fps, avc: { format: 'avc' }, hardwareAcceleration: hw, latencyMode: 'quality' };
     try { const r = await VideoEncoder.isConfigSupported(cfg); if (r.supported) return r.config; } catch (e) {}
   }

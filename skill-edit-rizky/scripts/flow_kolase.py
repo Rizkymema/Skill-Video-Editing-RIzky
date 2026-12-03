@@ -52,6 +52,7 @@ GAYA = {
     'arsip': 'Authentic {era} documentary photograph shot on 35mm film, warm faded colors, soft film grain, natural light, realistic',
     'modern': 'Contemporary documentary photograph, natural colors, realistic, sharp',
     'gelap': 'Dramatic {era} documentary photograph at night, low-key lighting, deep shadows, film grain, realistic',
+    'diorama': 'Tilt-shift macro photograph of a handcrafted miniature toy diorama, small voxel and clay figures, warm single spotlight on a dark stage, shallow depth of field, tactile matte materials, high detail',  # gaya diorama-kreator (1 Des 2026)
     'studio3d': 'Premium 3D product render, soft diffused studio lighting, glossy and chrome materials with subtle iridescent highlights, clean, high detail',  # gaya kaca-gradien / benda 3D (28 Nov 2026)
 }
 LARANG = 'no text, no letters, no numbers, no logos, no signage, no watermark'

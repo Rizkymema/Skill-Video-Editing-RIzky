@@ -66,7 +66,7 @@ Baris status di awal jawaban mode A: `Sutradara · langkah <n>/15 — <JUDUL> ·
 4. Daftarkan di tabel di bawah dan di `style/gaya-visual.md` §Resep, lalu **tanam sebagai tema bawaan** di `skill-edit-rizky` (nama tema = nama berkas resep): tambahkan ke `TEMA` + `GRADE_DASAR` di `assets/templat.html` (huruf ditulis sebagai teks biasa, bukan `HURUF.*`), baris di `references/tema.md`, rakit konfig uji dengan tema itu, lihat bingkainya, `cek` tanpa galat konfig. Kedelapan resep yang ada sudah ditanam (27 Nov 2026).
 5. Yang dipelajari hanya prinsip (komposisi, ritme, gerak, tekstur, tipografi, bunyi). Footage, gambar, logo, nama, kalimat, musik, dan file proyek acuan tidak pernah dipakai.
 
-### Resep gaya yang sudah ada (dari 8 reel @earn.edits + 1 reel @t1mline, 27 Nov 2026)
+### Resep gaya yang sudah ada (8 reel @earn.edits + 1 reel @t1mline, 27 Nov 2026; 1 tutorial AE Vane Motion, 1 Des 2026)
 | Resep | Pakai untuk |
 |---|---|
 | Sinema Kasus | kriminal siber, skandal, penipuan, kasus viral |
@@ -77,6 +77,10 @@ Baris status di awal jawaban mode A: `Sutradara · langkah <n>/15 — <JUDUL> ·
 | Kaca Gradien | aplikasi, AI, fitur produk, fintech, tutorial alat |
 | Panggung Korporat | naik-turun perusahaan, persaingan, ekonomi, karier tokoh |
 | Diorama Kreator (dari reel @t1mline) | alat AI, proses kreatif di balik layar, mitos "tombol ajaib", produk digital sendiri |
+| Berkas Rahasia (dari tutorial AE Vane Motion, 1 Des 2026) | proyek/rencana rahasia yang nyata, Perang Dingin, luar angkasa, deklasifikasi, eksperimen gila |
+| Kertas Bayang (dari tutorial AE BeTheCut Studio, 1 Des 2026) | tips kreator, motivasi kerja, rahasia kecil sebuah keahlian, belajar, produktivitas, personal branding |
+
+**Acuan berupa tutorial After Effects** (mis. Vane Motion, 1 Des 2026): selain resep gaya, catat teknik + nilai AE-nya (dari transkrip `--write-auto-subs` + tangkapan layar panel Effect Controls/Graph Editor), lalu terjemahkan ke kunci mesin `skill-edit-rizky` (fitur baru → `templat.html`, uji kompatibel mundur) dan ke tabel padanan `skill-edit-rizky/references/after-effects.md`, supaya teknik yang sama bisa dipakai di Claude maupun di After Effects.
 
 Rincian, temuan ritme (video bercerita dipotong ikut kalimat, hanya 0–25% di ketukan), dan cara memilih: `pustaka/style/resep/README.md`. Video sumber + lembar bedah: `D:\automation\Video AI\Video Refrensi\earn.edits\reel-2026-11-27\` dan `…\Video Refrensi\t1mline\reel-2026-11-27\` (tidak masuk repo).
 

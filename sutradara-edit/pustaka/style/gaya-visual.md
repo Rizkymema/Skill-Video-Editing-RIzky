@@ -393,6 +393,8 @@ Resep = gaya lengkap hasil bedah satu reel acuan, diberi nama orisinal, siap dip
 | `resep/kaca-gradien.md` (Kaca Gradien) | reel SaaS + plugin gradien (16:9) | Corporate Premium + Futuristic UI + Minimalist | teknologi, aplikasi, AI, peluncuran produk |
 | `resep/panggung-korporat.md` (Panggung Korporat) | reel naik-turun produsen HP | Corporate Premium + Cinematic Editorial (keynote gelap) | kisah bisnis, naik-jatuh merek, keputusan CEO |
 | `resep/diorama-kreator.md` (Diorama Kreator) | reel @t1mline tentang skill sutradara (16:9, 1,7 dtk/bidikan) | Experimental Motion Graphics + Futuristic UI, sentuhan Handcrafted/Organic | alat AI, proses kreatif di balik layar, mitos "tombol ajaib", produk digital sendiri |
+| `resep/berkas-rahasia.md` (Berkas Rahasia) | tutorial AE Vane Motion yang membongkar reel gaya earn.edits "menghancurkan Bulan" (9:16, kamera null bertumpuk) | Cinematic Documentary + Retro Collage | proyek/rencana rahasia yang nyata, Perang Dingin, luar angkasa, dokumen deklasifikasi |
+| `resep/kertas-bayang.md` (Kertas Bayang) | tutorial AE BeTheCut Studio, reel meja kertas (9:16) | Minimalist Editorial + Handcrafted/Organic | tips kreator, motivasi kerja, rahasia kecil keahlian, belajar, produktivitas |
 
 Resep boleh dicampur dengan salah satu dari 20 gaya (`campur-gaya.md` §5): resep tetap dominan, gaya kedua hanya memegang 1–2 lapisan.
 

@@ -97,6 +97,9 @@ Belum dikerjakan (mesin sengaja tidak diubah di upgrade ini). Tiap fitur baru: t
 | 4 | `KONFIG.patah` (on twos global), kamera `'lompat'` (jump cut), cek loop (bingkai akhir vs awal), peta retensi per 3 dtk | Piksel Kertas, short-form | easing tangga, keyframe bertangga |
 | ✓ | Tema baru dari resep | **selesai 27 Nov 2026**: 8 tema bawaan `sinema-kasus` … `diorama-kreator` di `TEMA` + `GRADE_DASAR` | — |
 | ✓ | Elemen hidup + rigging lapisan + sambungan dari benda (Kolase 1.5) | **selesai 27 Nov 2026** (bedah reel `Del7Vohuw9D`): `elemen` di dalam satu gambar, gerak sekunder (`putaran`/`goyang`/`denyut`/`ombak`/`arus`/`kedip`), `poros` `[u, v]`, `condong`, `induk`, perpindahan `lubang`/`portal`/`sapu`/`lepas`, efek `kerucut`/`jendela`, `scripts/elemen.py`, `references/gerak-elemen.md`. Sebagian menutup baris "morph bentuk" dan "2,5D dari satu gambar" di atas (lubang/portal dari benda; satu foto dihidupkan per bagian) | — |
+| ✓ | Teknik After Effects dari tutorial Vane Motion (Kolase 1.6) | **selesai 1 Des 2026**: kamera `maju` + berlapis, kurva `'ae:..'`/`'lanjut'`, `fokus` (menutup sebagian "fokus kedalaman" di atas), `samakan` (potong cocok, menutup sebagian "morph bentuk"), `jalur`, rig `lengkung`, teks `ungkap` (menutup sebagian "mask reveal per huruf"), efek `hantam`, grade `mekar`/`kedip`/`tepiKabur`/`nada`/`angkat` (menutup bloom + kedip film; aberasi/VHS belum), `kaburPotong`, tema `berkas-rahasia`; padanan AE `skill-edit-rizky/references/after-effects.md` + `ae/RizkyKolase.jsx` | — |
+| ✓ | Teknik tutorial AE BeTheCut Studio (Kolase 1.7) | **selesai 1 Des 2026**: efek `bayangan`, rig `lipat`, kata `_skrip_`, `anim: 'angkat'`, teks `gradien` (menutup "teks gradien" prioritas 3), partikel `uang`/`kertas`, `getar`, efek `negatif`, tema `kertas-bayang` | — |
+
 Rincian per modul ada di bagian *Celah mesin* masing-masing.
 
 ## 6. Teknik modern yang ditambahkan (ringkas)
@@ -123,3 +126,21 @@ Rincian per modul ada di bagian *Celah mesin* masing-masing.
 - Preset resep **Sinema Kasus** ditempel ke `contoh/prompt-ai` → `rakit` OK, tidak ada galat konfig, `kontak` dilihat (judul Inter tipis, grade biru dingin). `cek` memberi 2 SALAH: caption pil menutupi kartu (→ caption di preset resep dijadikan opsional + peringatan) dan durasi di luar `durasiTarget` karena contoh dirakit tanpa audio narasi (bukan karena preset). Preset **Diorama Kreator** juga diuji (preset + latar tiga "ruang warna" + sorot): tidak ada galat, latar tampil benar; temuan: efek `sorot` ikut menggelapkan teks di luar lingkarannya (dicatat di resep). Preset 6 resep lain belum diuji di mesin.
 - Tautan relatif antar-modul diperiksa otomatis: semua ada (satu pengecualian disengaja: templat resep relatif ke folder `resep/`).
 - Belum: video baru end-to-end dengan resep (butuh topik + narasi), uji `pasang.ps1` di PC lain.
+
+## 8. Skill mana yang ada di repo ini (3 Des 2026, keadaan akhir)
+Permintaan pengguna: kumpulkan skill di repo ini dan rapikan, **kecuali** skill berkarakter; setelah itu pengguna meminta `mekanisme-3d`, `ide-anti-tiru`, dan `unggah-youtube` tetap di folder utama `D:\automation\Video AI`.
+
+| Skill | Sumber utama sekarang | Asal / catatan |
+|---|---|---|
+| `sutradara-edit`, `skill-edit-rizky` | repo ini | sejak 27 Nov 2026 |
+| `motion-desain` | repo ini | dari `Video AI\.claude\skills` (belum pernah di-commit di sana); 53 berkas, mesin 15 modul |
+| `teks-kinetik-3d` | repo ini | dari `Video AI\.claude\skills` (3 perubahan belum di-commit ikut terbawa); 23 berkas, Three.js |
+| `video-edit-motion` | repo ini | hanya ada di `~/.claude/skills`, tidak pernah ada di repo mana pun; 27 berkas |
+| `sosmed-agent` | repo ini | hanya ada di `~/.claude/skills`; 6 berkas (hanya nama bisnis publik JOHAN GARAGE dan johangarage.com) |
+| skill berkarakter: `kartun-3d`, `cerita-kartun`, `kartun-bisu`, `animasi-komik`, `film-ai`, `infografis-2d`, `video-apa-jadinya`, `motion-graphic` | `Video AI\.claude\skills` | dikecualikan atas permintaan pengguna |
+| `mekanisme-3d`, `ide-anti-tiru`, `unggah-youtube` | `Video AI\.claude\skills` | sempat dipindah lalu dikembalikan atas permintaan pengguna; SHA1 identik dengan cadangan asli dan `git status` di `Video AI` bersih untuk ketiganya |
+
+Dilakukan: cadangan penuh (`~/.claude/skills-cadangan/2026-12-03-pindah-motion/` dan `...-pindah-sisa/`), salin + verifikasi SHA1 per berkas, hapus `motion-desain`, `teks-kinetik-3d` dari `Video AI\.claude\skills` (supaya `pasang_skill.ps1` di sana tidak menimpa versi baru), catatan pindah di `Video AI\README.md` + `CLAUDE.md`, `pasang.ps1` memasang keenam skill repo ini. Tidak ada berkas audio/video/gambar/kunci/`kit` CapCut di skill yang dipindah (repo ini publik; kunci ElevenLabs tetap di `Video AI\_elevenlabs\`).
+Penghapusan `motion-desain`/`teks-kinetik-3d` di `Video AI` belum di-commit di repo itu (`teks-kinetik-3d` terlacak di sana; `motion-desain` tidak pernah terlacak).
+
+**Belum diubah (sengaja)**: isi dan perilaku skill yang dipindah (jalur hasil `Video AI\Hasil Video\<skill>`, SFX lewat agen `penata-sfx`, sampul lewat `_thumbnail`); standar baru skill-edit-rizky (pustaka `sfx/` + bunyi muncul cocok, sampul Flow, folder `Hasil Video` repo) belum diterapkan ke mereka; infrastruktur bersama di `Video AI` (agen, `_bersama`, `_thumbnail`, `_youtube` beserta token dan Task Scheduler, `_elevenlabs`) tidak dipindah; zip web `Skill video\_skill-web\` untuk skill yang pindah tidak lagi dibuat otomatis oleh `buat_zip_web.ps1`; folder `topik\` di skill yang pindah (salinan `Video AI\_bersama\topik`) tidak lagi disinkronkan otomatis.

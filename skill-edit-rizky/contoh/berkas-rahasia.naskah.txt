@@ -1,0 +1,7 @@
+# pola: misteri
+# sumber: https://en.wikipedia.org/wiki/Project_A119 — Project A119: rencana rahasia Angkatan Udara AS (1958) meledakkan bom nuklir di Bulan, kilatannya terlihat dari Bumi; dibatalkan Januari 1959
+L01 | Menghancurkan Bulan bukan fiksi ilmiah.
+L02 | Ini usulan militer sungguhan.
+L03 | Tahun 1958, Angkatan Udara Amerika diam-diam mengkaji Proyek A119.
+L04 | Rencananya, meledakkan bom nuklir di Bulan,
+L05 | supaya kilatannya terlihat dari Bumi.

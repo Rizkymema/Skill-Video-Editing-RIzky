@@ -36,6 +36,8 @@ Tata letak: **9:16** subjek tengah, judul sepertiga bawah, kicker atas, semua pe
 | `arsip-pop` | halaman iklan majalah merah datar, halftone | putih retro berbayang tebal / kuning mustard bergaris biru | foto hitam-putih dengan satu warna, label sobek biru |
 | `panggung-korporat` | panggung gelap, dunia abu, kertas grafik | putih padat (Anton) / jingga di pita | satu benda berwarna kuasa, panah grafik jatuh/naik |
 | `diorama-kreator` | dunia mainan voxel di bawah satu sorot | putih tipis / tulisan tangan merah | layar chat biru, kartu krem berangka, miniatur |
+| `kertas-bayang` | meja kertas kisi terang di bawah bayangan jendela | abu tua tebal / satu kata skrip biru | foto tersemat sudut terlipat, klip kertas, uang melayang |
+| `berkas-rahasia` | langit malam berbintang, benda kunci bercahaya (bulan/roket) | putih padat miring / merah padat miring bercahaya | pil merah tahun, siluet orang menatap langit, sinar cahaya, berkas "top secret" tanpa tulisan |
 | `arsip` | kolase kertas krem, kliping koran, halftone | hitam padat tercetak / merah + stabilo kuning | foto arsip halftone, perangko, cap tanggal |
 | `dosir` | ruang investigasi teal gelap, papan gabus | putih tulang bergrit / merah cap | dokumen kasus, kaca pembesar, lubang kunci |
 | `pasar` | meja trading hangat, dinding grafik | putih bertepi emas / hijau limau berbayang jingga | grafik hijau naik, label harga, koin |

@@ -79,6 +79,20 @@ GAYA = {
         efek='hard spotlight from above, grey haze, one orange light accent',
         judul1='bold condensed white 3D letters (Anton-like)', judul2='bright orange (#ff7a00) 3D letters on an orange ribbon band, with a yellow number if any',
         kicker='warm yellow', palet='grey, charcoal, power orange, yellow'),
+    'kertas-bayang': dict(
+        latar='a bright desk of light grey grid paper seen from above, soft window-frame shadows falling across it in daylight',
+        subjek='a pinned photo or paper card with one corner slightly curled up, the key object printed on it, gentle realistic shadow',
+        props='a silver paper clip, a red push pin, a fountain pen, a few banknotes floating slightly blurred near the lens',
+        efek='soft daylight, window shadow pattern, subtle film grain, soft blurred frame edges',
+        judul1='bold dark grey sans-serif 3D letters printed on paper', judul2='elegant blue (#2f7fe0) handwritten script word',
+        kicker='dark grey', palet='light grey paper, charcoal, script blue, soft shadow'),
+    'berkas-rahasia': dict(
+        latar='cinematic night sky full of stars above a dark horizon, deep navy and black, faint blue haze',
+        subjek='the key object (moon, rocket, secret facility) glowing in cold white light, dramatic rim light, slightly ominous',
+        props='a red rounded pill label shape (no text), silhouettes of 1950s officials looking up, thin light rays, a classified folder with a red stripe (no words)',
+        efek='glow on highlights, cool blue shadows, soft blurred frame edges, film grain, subtle lens flare',
+        judul1='bold condensed italic white 3D letters with a soft sheen', judul2='bold condensed italic red (#e3271d) 3D letters with a gentle glow',
+        kicker='light grey', palet='navy black, moon white, warm tower orange, alarm red'),
     'diorama-kreator': dict(
         latar='miniature toy diorama world made of voxel blocks on a dark stage, under a single soft spotlight',
         subjek='a toy-like miniature version of the subject on a small pedestal under the spotlight, cute and tactile',

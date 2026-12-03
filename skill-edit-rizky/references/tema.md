@@ -1,4 +1,4 @@
-# Katalog tema — pilih tampilan untuk topik apa pun (10 tema dasar + 8 tema gaya dari reel acuan)
+# Katalog tema — pilih tampilan untuk topik apa pun (10 tema dasar + 10 tema gaya dari reel/tutorial acuan)
 
 Satu video = satu tema (`KONFIG.tema`). Tema mengatur **grade warna, 2 warna aksen, warna stabilo, musik sintesis**, dan (tema baru) **latar + gaya huruf bawaan**. Semua bisa ditimpa per video (`grade`, `palet`, `gayaTeks`, `latar` per adegan). Ditanya di dialog setup (pertanyaan **Tema**); bawaan "Otomatis dari topik".
 
@@ -16,7 +16,7 @@ Satu video = satu tema (`KONFIG.tema`). Tema mengatur **grade warna, 2 warna aks
 | **`kartu`** | navy #051D40 bergrid + kartu kertas retro | tips, tutorial, produktivitas, seri edukasi bertokoh | latar navy grid otomatis, kartu kertas berselotip, mockup chat/UI, tokoh 3D (`aset/raka-3d/`) | `pop`, `kartu`, `sentak` | ceria | `judul`, `stiker` merah, `label`, `tangan` | `contoh/prompt-ai` (seri prompt AI, tokoh Raka 3D) |
 | **ikut acuan** | sesuai video/gambar yang pengguna kirim | apa saja | dibedah `scripts/bedah_acuan.py` → `acuan.md` | sesuai acuan | sesuai acuan | sesuai acuan | — |
 
-## 8 tema gaya dari reel acuan (sejak 27 Nov 2026, tertanam di mesin)
+## 10 tema gaya dari reel/tutorial acuan (sejak 27 Nov 2026, tertanam di mesin; `berkas-rahasia` 1 Des 2026)
 Hasil bedah reel @earn.edits dan @t1mline (permintaan pengguna: "skill saya diupdate agar ada beberapa style"). **Satu kata** di konfig, mis. `tema: 'panggung-korporat'`, langsung memasang grade, warna aksen kata (`*…*`), warna stiker/cap, latar bawaan (adegan tanpa `latar`), dan gaya huruf. Musik tidak otomatis: tulis `musik: { sintesis: '<musik bawaan>' }` atau pakai berkas Epidemic. Semua tetap bisa ditimpa (`grade`, `palet`, `gayaTeks`, `latar` per adegan).
 
 | Tema | Tampilan | Cocok untuk | Latar bawaan | Huruf | Transisi tanda tangan | Musik bawaan | Rincian resep |
@@ -29,6 +29,8 @@ Hasil bedah reel @earn.edits dan @t1mline (permintaan pengguna: "skill saya diup
 | `kaca-gradien` | kisi putih, benda krom, tombol kaca, biru listrik | aplikasi, AI, fitur produk, fintech, tutorial alat | kisi putih | Inter sedang gelap, label kaca | `cocok`/`kartu` tukar, `iris` dari tombol | pulsa 96 | `kaca-gradien.md` |
 | `panggung-korporat` | dunia abu + warna kuasa, grafik di kertas grafik, panggung pesaing | naik-turun perusahaan, persaingan, ekonomi, karier tokoh | polos panggung gelap (adegan data: `latar: { pola: 'grid', warna: '#ece6d6', warnaGaris: 'rgba(40,60,90,.10)', jarak: 44 }` + teks `gaya: 'serif'`/`'tebal'` gelap) | pita jingga Anton, angka kuning, kesimpulan Inter tipis | `cocok` benda kuasa, `tarik`, warna hilang (`hitamPutih`) | dokumenter 84 | `panggung-korporat.md` |
 | `diorama-kreator` | dunia mainan voxel, benda di bawah sorot, layar chat biru, kartu krem berangka | alat AI, proses kreatif, mitos "tombol ajaib", produk digital sendiri | polos panggung gelap | Inter tipis putih, kata tulisan tangan merah | `dorong` menembus lensa, `cocok` benda kunci, `bingkai` masuk ke layar | pulsa 118 | `diorama-kreator.md` |
+| `berkas-rahasia` | malam sinematik biru-hitam, judul miring merah-putih bercahaya, kilas balik hitam-putih, pil merah tahun, finishing glow + bayangan biru + tepi kabur + kedip | proyek/rencana rahasia yang nyata, Perang Dingin, luar angkasa, deklasifikasi, eksperimen gila | polos biru-hitam | `padat`/`judul` Anton miring (kata `*merah*`), `stiker` = pil merah Inter 800 (pakai `anim: 'ungkap'`) | `samakan` benda kunci, `kilat` merah ke kilas balik, `sentak` bermomentum, `kaburPotong: true` | misteri 78 | `berkas-rahasia.md` · `contoh/berkas-rahasia` |
+| `kertas-bayang` | meja kertas kisi terang di bawah bayangan jendela, foto/kartu tersemat yang sudutnya bergetar, judul Inter tebal abu + satu kata skrip biru, uang/kertas berjatuhan | tips kreator, motivasi kerja, "rahasia kecil" sebuah keahlian, belajar, produktivitas, personal branding | kisi abu muda (`grid`) | `judul` Inter 800 abu tua, kata `_skrip_` biru, `stiker` gelap | `sentak` bermomentum, adegan `jatuh`, `fokus`; `getar` halus + `negatif` di hentakan | pad 96 | `kertas-bayang.md` · `contoh/kertas-bayang` |
 
 Rincian resep (urutan adegan khas, contoh lapisan konfig, penerapan untuk topik lain, yang tidak boleh disalin) ada di `sutradara-edit/pustaka/style/resep/<nama>.md`; contoh video jadi: Kodak (27 Nov 2026, Panggung Korporat). 20 gaya visual umum lain beserta tema dasarnya: `sutradara-edit/pustaka/style/gaya-visual.md`.
 
