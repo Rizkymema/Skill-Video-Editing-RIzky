@@ -6,26 +6,26 @@ Permintaan: audit semua skill di repo ini, pertahankan yang bagus, upgrade yang 
 | Bagian lama | Kelompok | Alasan | Tindakan |
 |---|---|---|---|
 | `assets/templat.html` (mesin Kolase 1.4) | **Bagus → pertahankan** | deterministik, offline, cek kualitas bawaan, ekspor MP4 di browser, perpindahan bermomentum, rig, jangkar, kustom | tidak diubah; celah yang ditemukan pustaka dicatat di §5 |
-| `scripts/` (jalankan, flow_kolase, ambil_media, bedah_acuan, potong_latar, riwayat) | **Bagus → pertahankan** | alur produksi lengkap dan teruji | tidak diubah; `bedah_acuan.py` dipakai ulang oleh `sutradara-edit/scripts/ambil_acuan.py` |
+| `scripts/` (jalankan, flow_kolase, ambil_media, bedah_acuan, potong_latar, riwayat) | **Bagus → pertahankan** | alur produksi lengkap dan teruji | tidak diubah; `bedah_acuan.py` dipakai ulang oleh `Skill/motion-sutradara/scripts/ambil_acuan.py` |
 | `references/mesin.md` | Bagus, **kurang lengkap** | fitur yang sudah ada belum tercatat: `volume`/`volumeSfx`/`volumeSuara`, opsi SFX berkas `ulang`/`masuk`/`dari`, kamera & easing berupa fungsi, peredaman musik 30% saat narasi | dilengkapi (diverifikasi di `templat.html`) |
-| `references/gaya.md` §4 (tata bahasa perpindahan), §4a (lapisan hidup) | **Bagus → pertahankan** | hasil bedah nyata dengan bukti per detik | dirujuk dari `sutradara-edit/pustaka/motion/transisi.md` sebagai implementasi mesin |
+| `references/gaya.md` §4 (tata bahasa perpindahan), §4a (lapisan hidup) | **Bagus → pertahankan** | hasil bedah nyata dengan bukti per detik | dirujuk dari `Skill/motion-sutradara/pustaka/motion/transisi.md` sebagai implementasi mesin |
 | `references/gaya.md` §0.1 tabel tema ↔ `references/tema.md` | **Tumpang tindih → gabung** | dua tabel tema dengan kolom berbeda | digabung ke `tema.md` (+ kolom transisi tanda tangan & musik + peta resep → tema); `gaya.md` §0.1 jadi penunjuk + urutan menang acuan > resep/gaya > tema |
-| `references/gaya.md` §0.3 kartu identitas visual (6 baris) | **Terlalu sederhana → upgrade** | tidak memuat emosi, sistem huruf, bahasa gerak, metafora, bunyi, musik, yang sengaja tidak dipakai | menjadi bagian **Brief Sutradara** (`sutradara-edit/templat/brief.md`) |
-| `references/gaya.md` §6 checklist kontak | Bagus, **kurang** | hanya teknis-visual; tidak menilai cerita, audio, anti tampilan AI | ditambah butir 14 → QC-1 `sutradara-edit/pustaka/polish/qc.md` |
+| `references/gaya.md` §0.3 kartu identitas visual (6 baris) | **Terlalu sederhana → upgrade** | tidak memuat emosi, sistem huruf, bahasa gerak, metafora, bunyi, musik, yang sengaja tidak dipakai | menjadi bagian **Brief Sutradara** (`Skill/motion-sutradara/templat/brief.md`) |
+| `references/gaya.md` §6 checklist kontak | Bagus, **kurang** | hanya teknis-visual; tidak menilai cerita, audio, anti tampilan AI | ditambah butir 14 → QC-1 `Skill/motion-sutradara/pustaka/polish/qc.md` |
 | `references/flow.md` §6 "catatan lama" | **Outdated / tumpang tindih** | menggandakan `klip.md` | dipadatkan jadi penunjuk |
 | `references/riset.md` §3 | **Outdated** | merujuk `visual-animasi-2d/scripts/ambil_footage.py` (skill lain, nama lama) | diganti `scripts/ambil_media.py` skill ini |
 | `SKILL.md` paragraf Kolase 1.2/1.3/1.4 | **Tumpang tindih** | riwayat panjang di kepala skill, isinya sudah ada di references | dipadatkan jadi satu ringkasan fitur per versi + penunjuk |
 | `SKILL.md` alur Tahap 1–4 | Bagus, **terlalu teknis** | alur produksi kuat, tetapi keputusan kreatif (hook, struktur, metafora, transisi bermotivasi, bunyi, musik, QC) belum punya pedoman | disambungkan ke pustaka: dialog **Gaya**, Brief Sutradara, storyboard + fungsi + metafora + motivasi transisi, QC-1/QC-2, `ketukan.py` |
 | `references/klip.md`, `data-media.md`, `acuan.md`, `kemasan.md` | **Bagus → pertahankan** | spesifik dan teruji | tidak diubah |
 | `contoh/*`, `aset/*` | **Bagus → pertahankan** | contoh teruji + aset konsisten | tidak diubah; `contoh/prompt-ai` dipakai untuk menguji preset resep |
-| Pengetahuan editing umum (pacing, J/L-cut, prinsip animasi, tipografi, sound design, musik, gaya, QC) | **Kurang → tambah** | belum ada sama sekali di repo | skill baru `sutradara-edit` (§2) |
-| Skill video lain di PC (motion-graphic, teks-kinetik-3d, video-edit-motion, infografis-2d, kartun-3d, film-ai, …) | Di luar repo → **tidak disunting** | aturan repo: jangan menyunting skill lain | boleh memakai pustaka `~/.claude/skills/sutradara-edit/pustaka/` (brief + storyboard sama) |
+| Pengetahuan editing umum (pacing, J/L-cut, prinsip animasi, tipografi, sound design, musik, gaya, QC) | **Kurang → tambah** | belum ada sama sekali di repo | skill baru `motion-sutradara` (§2) |
+| Skill video lain di PC (motion-graphic, motion-teks-3d, motion-edit-video, infografis-2d, kartun-3d, film-ai, …) | Di luar repo → **tidak disunting** | aturan repo: jangan menyunting skill lain | boleh memakai pustaka `~/.claude/skills/motion-sutradara/pustaka/` (brief + storyboard sama) |
 | Tren/efek tanpa fungsi (glow, partikel, transisi heboh) | **Tidak diprioritaskan** | bertentangan dengan Hukum Sutradara | dibatasi di `polish/qc.md` §6 (anggaran efek) |
 
 ## 2. Struktur baru
 ```
-skill-edit-rizky/      mesin produksi (tangan)  — Tahap 1–5, mesin Kolase, unggah YouTube
-sutradara-edit/        otak                      — /sutradara-edit
+Skill/motion-kolase/      mesin produksi (tangan)  — Tahap 1–5, mesin Kolase, unggah YouTube
+Skill/motion-sutradara/        otak                      — /motion-sutradara
   SKILL.md             mode A rencana penuh · B konsultasi · C QC · D bedah acuan → resep gaya
   pustaka/00-peta.md   Hukum Sutradara, peta 11 kategori, cari cepat, 15 langkah, kontrak format
   pustaka/core/        editing.md
@@ -97,7 +97,7 @@ Belum dikerjakan (mesin sengaja tidak diubah di upgrade ini). Tiap fitur baru: t
 | 4 | `KONFIG.patah` (on twos global), kamera `'lompat'` (jump cut), cek loop (bingkai akhir vs awal), peta retensi per 3 dtk | Piksel Kertas, short-form | easing tangga, keyframe bertangga |
 | ✓ | Tema baru dari resep | **selesai 27 Nov 2026**: 8 tema bawaan `sinema-kasus` … `diorama-kreator` di `TEMA` + `GRADE_DASAR` | — |
 | ✓ | Elemen hidup + rigging lapisan + sambungan dari benda (Kolase 1.5) | **selesai 27 Nov 2026** (bedah reel `Del7Vohuw9D`): `elemen` di dalam satu gambar, gerak sekunder (`putaran`/`goyang`/`denyut`/`ombak`/`arus`/`kedip`), `poros` `[u, v]`, `condong`, `induk`, perpindahan `lubang`/`portal`/`sapu`/`lepas`, efek `kerucut`/`jendela`, `scripts/elemen.py`, `references/gerak-elemen.md`. Sebagian menutup baris "morph bentuk" dan "2,5D dari satu gambar" di atas (lubang/portal dari benda; satu foto dihidupkan per bagian) | — |
-| ✓ | Teknik After Effects dari tutorial Vane Motion (Kolase 1.6) | **selesai 1 Des 2026**: kamera `maju` + berlapis, kurva `'ae:..'`/`'lanjut'`, `fokus` (menutup sebagian "fokus kedalaman" di atas), `samakan` (potong cocok, menutup sebagian "morph bentuk"), `jalur`, rig `lengkung`, teks `ungkap` (menutup sebagian "mask reveal per huruf"), efek `hantam`, grade `mekar`/`kedip`/`tepiKabur`/`nada`/`angkat` (menutup bloom + kedip film; aberasi/VHS belum), `kaburPotong`, tema `berkas-rahasia`; padanan AE `skill-edit-rizky/references/after-effects.md` + `ae/RizkyKolase.jsx` | — |
+| ✓ | Teknik After Effects dari tutorial Vane Motion (Kolase 1.6) | **selesai 1 Des 2026**: kamera `maju` + berlapis, kurva `'ae:..'`/`'lanjut'`, `fokus` (menutup sebagian "fokus kedalaman" di atas), `samakan` (potong cocok, menutup sebagian "morph bentuk"), `jalur`, rig `lengkung`, teks `ungkap` (menutup sebagian "mask reveal per huruf"), efek `hantam`, grade `mekar`/`kedip`/`tepiKabur`/`nada`/`angkat` (menutup bloom + kedip film; aberasi/VHS belum), `kaburPotong`, tema `berkas-rahasia`; padanan AE `Skill/motion-kolase/references/after-effects.md` + `ae/RizkyKolase.jsx` | — |
 | ✓ | Teknik tutorial AE BeTheCut Studio (Kolase 1.7) | **selesai 1 Des 2026**: efek `bayangan`, rig `lipat`, kata `_skrip_`, `anim: 'angkat'`, teks `gradien` (menutup "teks gradien" prioritas 3), partikel `uang`/`kertas`, `getar`, efek `negatif`, tema `kertas-bayang` | — |
 
 Rincian per modul ada di bagian *Celah mesin* masing-masing.
@@ -132,15 +132,41 @@ Permintaan pengguna: kumpulkan skill di repo ini dan rapikan, **kecuali** skill 
 
 | Skill | Sumber utama sekarang | Asal / catatan |
 |---|---|---|
-| `sutradara-edit`, `skill-edit-rizky` | repo ini | sejak 27 Nov 2026 |
+| `motion-sutradara`, `motion-kolase` | repo ini | sejak 27 Nov 2026 |
 | `motion-desain` | repo ini | dari `Video AI\.claude\skills` (belum pernah di-commit di sana); 53 berkas, mesin 15 modul |
-| `teks-kinetik-3d` | repo ini | dari `Video AI\.claude\skills` (3 perubahan belum di-commit ikut terbawa); 23 berkas, Three.js |
-| `video-edit-motion` | repo ini | hanya ada di `~/.claude/skills`, tidak pernah ada di repo mana pun; 27 berkas |
+| `motion-teks-3d` | repo ini | dari `Video AI\.claude\skills` (3 perubahan belum di-commit ikut terbawa); 23 berkas, Three.js |
+| `motion-edit-video` | repo ini | hanya ada di `~/.claude/skills`, tidak pernah ada di repo mana pun; 27 berkas |
 | `sosmed-agent` | repo ini | hanya ada di `~/.claude/skills`; 6 berkas (hanya nama bisnis publik JOHAN GARAGE dan johangarage.com) |
 | skill berkarakter: `kartun-3d`, `cerita-kartun`, `kartun-bisu`, `animasi-komik`, `film-ai`, `infografis-2d`, `video-apa-jadinya`, `motion-graphic` | `Video AI\.claude\skills` | dikecualikan atas permintaan pengguna |
 | `mekanisme-3d`, `ide-anti-tiru`, `unggah-youtube` | `Video AI\.claude\skills` | sempat dipindah lalu dikembalikan atas permintaan pengguna; SHA1 identik dengan cadangan asli dan `git status` di `Video AI` bersih untuk ketiganya |
 
-Dilakukan: cadangan penuh (`~/.claude/skills-cadangan/2026-12-03-pindah-motion/` dan `...-pindah-sisa/`), salin + verifikasi SHA1 per berkas, hapus `motion-desain`, `teks-kinetik-3d` dari `Video AI\.claude\skills` (supaya `pasang_skill.ps1` di sana tidak menimpa versi baru), catatan pindah di `Video AI\README.md` + `CLAUDE.md`, `pasang.ps1` memasang keenam skill repo ini. Tidak ada berkas audio/video/gambar/kunci/`kit` CapCut di skill yang dipindah (repo ini publik; kunci ElevenLabs tetap di `Video AI\_elevenlabs\`).
-Penghapusan `motion-desain`/`teks-kinetik-3d` di `Video AI` belum di-commit di repo itu (`teks-kinetik-3d` terlacak di sana; `motion-desain` tidak pernah terlacak).
+Dilakukan: cadangan penuh (`~/.claude/skills-cadangan/2026-12-03-pindah-motion/` dan `...-pindah-sisa/`), salin + verifikasi SHA1 per berkas, hapus `motion-desain`, `motion-teks-3d` dari `Video AI\.claude\skills` (supaya `pasang_skill.ps1` di sana tidak menimpa versi baru), catatan pindah di `Video AI\README.md` + `CLAUDE.md`, `pasang.ps1` memasang keenam skill repo ini. Tidak ada berkas audio/video/gambar/kunci/`kit` CapCut di skill yang dipindah (repo ini publik; kunci ElevenLabs tetap di `Video AI\_elevenlabs\`).
+Penghapusan `motion-desain`/`motion-teks-3d` di `Video AI` belum di-commit di repo itu (`motion-teks-3d` terlacak di sana; `motion-desain` tidak pernah terlacak).
 
-**Belum diubah (sengaja)**: isi dan perilaku skill yang dipindah (jalur hasil `Video AI\Hasil Video\<skill>`, SFX lewat agen `penata-sfx`, sampul lewat `_thumbnail`); standar baru skill-edit-rizky (pustaka `sfx/` + bunyi muncul cocok, sampul Flow, folder `Hasil Video` repo) belum diterapkan ke mereka; infrastruktur bersama di `Video AI` (agen, `_bersama`, `_thumbnail`, `_youtube` beserta token dan Task Scheduler, `_elevenlabs`) tidak dipindah; zip web `Skill video\_skill-web\` untuk skill yang pindah tidak lagi dibuat otomatis oleh `buat_zip_web.ps1`; folder `topik\` di skill yang pindah (salinan `Video AI\_bersama\topik`) tidak lagi disinkronkan otomatis.
+**Belum diubah (sengaja)**: isi dan perilaku skill yang dipindah (jalur hasil `Video AI\Hasil Video\<skill>`, SFX lewat agen `penata-sfx`, sampul lewat `_thumbnail`); standar baru motion-kolase (pustaka `sfx/` + bunyi muncul cocok, sampul Flow, folder `Hasil Video` repo) belum diterapkan ke mereka; infrastruktur bersama di `Video AI` (agen, `_bersama`, `_thumbnail`, `_youtube` beserta token dan Task Scheduler, `_elevenlabs`) tidak dipindah; zip web `Skill video\_skill-web\` untuk skill yang pindah tidak lagi dibuat otomatis oleh `buat_zip_web.ps1`; folder `topik\` di skill yang pindah (salinan `Video AI\_bersama\topik`) tidak lagi disinkronkan otomatis.
+
+## 9. Penggantian nama + folder `Skill\` (3 Des 2026)
+Permintaan pengguna: nama skill dirapikan sesuai visual masing-masing dengan awalan `motion-`, dan semua skill disimpan di `D:\automation\Skill-Video-Editing-Rizky\Skill`.
+| Nama lama | Nama baru | Alasan |
+|---|---|---|
+| `skill-edit-rizky` | `motion-kolase` | visualnya kolase foto berlapis 2,5D |
+| `sutradara-edit` | `motion-sutradara` | otak perencanaan semua video motion (bukan satu visual) |
+| `motion-desain` | `motion-desain` (tetap) | sudah berawalan motion dan sesuai visualnya |
+| `teks-kinetik-3d` | `motion-teks-3d` | tipografi kinetik 3D |
+| `video-edit-motion` | `motion-edit-video` | awalan motion di depan, objeknya video mentah |
+| `sosmed-agent` | `sosmed-agent` (tetap) | bukan skill video/motion, hanya dipindah ke `Skill\` |
+Dilakukan: `git mv` ke `Skill\<nama baru>` (riwayat git ikut), `name:` di frontmatter + judul + semua rujukan nama di dokumen/kode skill, README, `sfx/README.md`, dan AUDIT ini diganti; nama lama ditambahkan ke deskripsi tiap skill supaya menyebut nama lama tetap memanggil skill yang benar; jalur relatif terhadap akar repo diperbaiki (`pustaka_sfx.py` mencari `sfx/` dua tingkat di atas skill, `riwayat.py` mencari `Hasil Video` ke atas); `pasang.ps1` memasang dari `Skill\` dan memindahkan salinan bernama lama di `~/.claude/skills` ke cadangan.
+Sengaja **tidak** diganti: nama folder hasil lama (`Video AI\Hasil Video\Teks Kinetik 3D`, `Edit Rizky`, dll.), kunci gaya mesin `_thumbnail` (`--gaya teks-kinetik-3d`, `--gaya motion-desain`), dan nama berkas `RizkyKolase.jsx`. Teks sejarah di bagian 1–8 di atas memakai nama baru karena diganti otomatis; baca tabel ini untuk padanannya.
+
+## 10. Skill yang sama digabung (3 Des 2026)
+Permintaan pengguna: "kalau ada yang sama satukan saja jadi satu skill". Semua skill di `Skill\` dibandingkan isi dan mesinnya:
+| Pasangan | Keputusan | Alasan |
+|---|---|---|
+| `motion-desain` + `motion-edit-video` | **digabung** jadi `motion-desain` | keduanya bergaya prompt-motion.com dan sama-sama menyunting video mentah (transkrip per kata, potong jeda/ehm, hook di depan, caption kinetik per kata, grafis di kata pemicu, musik ber-ducking, −14 LUFS, 9:16/16:9/1:1); `motion-desain` sudah punya mode "edit aset" yang meniru fungsi itu |
+| `motion-teks-3d` vs `motion-desain` | tetap terpisah | mesin dan hasil beda: Three.js 3D, narasi menggerakkan huruf 3D per kata, dunia berganti tiap ±3 dtk (dibanding Canvas 2D bersih untuk UI/grafik) |
+| `motion-sutradara` vs `motion-kolase` | tetap terpisah | otak perencanaan (pustaka, QC, bedah acuan, tidak merender) dan tangan produksi (mesin kolase); `motion-kolase` memakai pustakanya |
+| `sosmed-agent` | tetap | bukan skill video |
+Cara menggabung (tanpa kehilangan fungsi): mesin edit video lama dipindah **utuh** ke `Skill/motion-desain/edit/` (`PANDUAN.md` = SKILL.md lama tanpa frontmatter, `scripts/`, `assets/` mesin kanvas + huruf, `references/` = `gaya-edit.md` + `data-edit.md`); `git mv` jadi riwayat git ikut. Alasan tidak membuang mesin lama: mesin utama `motion-desain` menanam klip ke dalam HTML (teruji pada klip 16,7 dtk), sedangkan mesin edit lama merender dari bingkai di disk lewat ffmpeg dengan suara asli (teruji 33,7 dtk, tidak dibatasi ukuran HTML), jadi paling cocok untuk video mentah yang panjang. `SKILL.md` `motion-desain` kini punya **tiga mode** (dari nol · edit video mentah via `edit/` · edit aset lain/klip pendek via mesin utama), deskripsinya memuat pemicu dan nama lama (`/motion-edit-video`, `/video-edit-motion`), dan `references/edit-aset.md` menunjuk ke `edit/`.
+`pasang.ps1`: `motion-edit-video` dihapus dari daftar dan masuk daftar nama lama (salinan terpasang dipindah ke cadangan). Bagian 9 di atas menyebut `motion-edit-video` sebagai skill; sejak bagian ini ia bagian dari `motion-desain`.
+**Pekerjaan lanjutan yang belum dilakukan**: skrip pelacak ketukan ada tiga versi (`motion-sutradara/scripts/ketukan.py`, `motion-desain/scripts/jalankan.py ketukan`, `motion-desain/edit/scripts/ketukan.py`); belum disatukan supaya tidak mengubah perilaku mesin yang sudah teruji.
+**Temuan saat menguji gabungan**: di `motion-desain/edit/scripts/potong.py` segmen yang sengaja diurutkan terbalik (kalimat terkuat dipindah ke depan sebagai hook, fitur yang didokumentasikan) ikut tergabung ke potongan sebelumnya dan **hilang dari hasil** (video uji: `segmen` [9,5–14] lalu [0–7] hanya menghasilkan 3,30 dtk dari seharusnya 7,50 dtk). Penyebabnya syarat penggabungan potongan bersambung hanya memeriksa `p.a <= sebelumnya.b + 0,02`; diperbaiki satu baris menjadi `sebelumnya.a <= p.a <= sebelumnya.b + 0,02`. Urutan kronologis dan segmen bersambung diuji ulang dan hasilnya sama seperti sebelum perbaikan. Kode ini bawaan skill lama, bukan akibat penggabungan.
