@@ -4,9 +4,10 @@
 
 Jalur ini menyunting **video mentah pengguna** dengan teknik dari prompt-motion.com: satu ide per layar, gerak berpegas yang dihitung dari waktu, potongan dan bunyi yang jatuh tepat di kejadian, dan pemeriksaan bingkai sebelum render penuh. Mesinnya kanvas HTML (`edit/assets/mesin-edit.js`): footage diekstrak jadi JPEG per bingkai, lalu setiap bingkai digambar sebagai fungsi murni waktu `render(t)` dan dialirkan ke ffmpeg. Karena deterministik, gambar diam, pratinjau, dan final selalu sama.
 
-Folder kerja: `D:\automation\Prompt Motion\`
-- `Video Mentah\` tempat pengguna menaruh video (boleh juga path lain).
-- `Proyek\EDIT-<nama>\` satu folder per video (dibuat `mulai.py`).
+Folder:
+- Video mentah: `D:\automation\Prompt Motion\Video Mentah\` tempat pengguna menaruh video (boleh juga path lain).
+- Proyek: `D:\automation\Skill-Video-Editing-Rizky\Hasil Video\motion-desain\<tanggal> <nama>\` satu folder per video (dibuat `mulai.py`, sejak 3 Des 2026; dulu `Prompt Motion\Proyek\EDIT-<nama>\`). Hasil akhir di `final\<judul>.mp4` di dalamnya. `Hasil Video/` tidak di-commit.
+- Rujukan gaya: `D:\automation\Prompt Motion\prompt-motion-ringkasan.md`.
 - Skrip: `<skill>/edit/scripts/` (jalankan dengan `python`, path absolut). Butuh ffmpeg, Playwright + Chrome/Edge, faster-whisper (model `small` sudah ada di cache), numpy.
 
 Baca sebelum menyusun edit: `edit/references/gaya-edit.md` (gaya, aturan penyuntingan, larangan) dan `edit/references/data-edit.md` (format `edit.json`, semua jenis grafis).
@@ -14,7 +15,7 @@ Baca sebelum menyusun edit: `edit/references/gaya-edit.md` (gaya, aturan penyunt
 ## Alur (dua klik)
 
 ### 1. Terima dan pahami video
-1. Cari video: path yang diberikan pengguna, atau file terbaru di `Video Mentah\`. Banyak file = satu video utama (a) + B-roll (b, c, …), atau beberapa bagian yang disambung.
+1. Cari video: path yang diberikan pengguna, atau file terbaru di `Prompt Motion\Video Mentah\`. Banyak file = satu video utama (a) + B-roll (b, c, …), atau beberapa bagian yang disambung.
 2. Jalankan:
    ```
    python <skill>/edit/scripts/mulai.py "<video1>" ["<video2>" ...] --nama "<judul-singkat>" [--bahasa id]
@@ -27,7 +28,7 @@ Baca sebelum menyusun edit: `edit/references/gaya-edit.md` (gaya, aturan penyunt
 Sebelum dialog, tulis ringkas di chat: isi video (1–2 kalimat), durasi mentah → perkiraan hasil, hook yang dipilih, yang akan dibuang. Lalu `AskUserQuestion` sekaligus:
 1. **Format**: 9:16 Shorts/Reels (bawaan untuk talking head), 16:9 YouTube, 1:1, atau ikut rasio asli.
 2. **Gaya**: `punchy`, `minimal`, `keynote`, `poster`, `montase`; rekomendasi (berdasarkan isi) di urutan pertama dengan alasan singkat.
-3. **Musik**: file sendiri (taruh di `Proyek\EDIT-<nama>\musik\`), cari di Epidemic Sound (konektor; tunjukkan pilihan dan tanya sebelum mengunduh), atau tanpa musik.
+3. **Musik**: file sendiri (taruh di `<proyek>\musik\`), cari di Epidemic Sound (konektor; tunjukkan pilihan dan tanya sebelum mengunduh), atau tanpa musik.
 4. **Akhir**: simpan saja, atau unggah ke YouTube lewat skill `unggah-youtube`.
 Kalau pengguna sudah menjawab sebagian di pesannya, jangan tanyakan lagi. Warna/nama akun/logo merek pakai yang diberikan; kalau tidak ada, pakai palet gaya dan kosongkan nama akun.
 

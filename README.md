@@ -12,7 +12,10 @@ Skill/                    semua skill (sumber utama)
   sosmed-agent/           pendukung: konten sosial media (bukan skill video)
 aset/                     gambar siap pakai (dipasang bersama motion-kolase)
 sfx/                      pustaka SFX utama (dipasang bersama motion-kolase)
-Hasil Video/              semua hasil video motion-kolase (tidak di-commit)
+Hasil Video/              hasil video, satu subfolder per skill (tidak di-commit):
+  motion-kolase/            <tanggal> <Judul>/ (MP4, HTML, sampul, info YouTube, _kerja) + riwayat.json
+  motion-desain/            <tanggal> <Judul>/ dan proyek edit video mentah (<tanggal> <nama>/)
+  motion-teks-3d/           <tanggal> <Judul>/
 pasang.ps1  README.md  AUDIT.md
 ```
 
@@ -36,7 +39,7 @@ pasang.ps1  README.md  AUDIT.md
 - `Skill/motion-kolase/assets/templat.html` — mesin Kolase 1.7; `references/` panduan mesin (teknik After Effects ↔ mesin: `references/after-effects.md`); `contoh/` konfig siap rakit (tanpa audio).
 - `Skill/motion-kolase/ae/RizkyKolase.jsx` — panel After Effects (ScriptUI) untuk teknik yang sama; dipakai bila nanti menyunting di AE (belum diuji di AE).
 - `aset/` — gambar siap pakai (tokoh 3D Raka + ikon 3D).
-- `Hasil Video/` — **semua hasil video motion-kolase** (sejak 28 Nov 2026; MP4, HTML, sampul, info YouTube, `_kerja`); ada di `.gitignore`, tidak pernah di-commit.
+- `Hasil Video/<nama skill>/` — **hasil video per skill** (sejak 3 Des 2026): `motion-kolase/` (hasil 18 Nov–1 Des 2026 + `riwayat.json` ikut dipindah), `motion-desain/`, `motion-teks-3d/`; tiap video `<tanggal> <Judul>/` berisi MP4, HTML, sampul, info YouTube, dan `_kerja/`. Ada di `.gitignore`, tidak pernah di-commit. Hasil lama `motion-desain` dan `motion-teks-3d` (17 Nov–3 Des 2026, dulu di `Video AI\Hasil Video\<folder visual>\Umum\`) juga sudah dipindah ke sini.
 - `sfx/` — **pustaka SFX utama** (71 SFX Epidemic per kategori, dipakai otomatis oleh `rakit`); yang di-commit hanya `README.md` + `katalog.json` (audio di `.gitignore`). Tambah SFX: `Skill/motion-kolase/scripts/pustaka_sfx.py tambah`.
 - `AUDIT.md` — hasil audit skill (dipertahankan / diupgrade / digabung / ditambah) + celah mesin + catatan pemindahan dan penggantian nama.
 
@@ -54,7 +57,7 @@ powershell -ExecutionPolicy Bypass -File .\pasang.ps1
 Skill **berkarakter**: `kartun-3d`, `cerita-kartun`, `kartun-bisu`, `animasi-komik`, `film-ai`, `infografis-2d` + pintasan `video-apa-jadinya`, `motion-graphic`; serta **`mekanisme-3d`** (3D tanpa tokoh), **`ide-anti-tiru`** (pencari ide + bible visual seri), dan **`unggah-youtube`** (serah terima ke YouTube, dipakai semua skill video), ketiganya tetap di folder utama atas permintaan pengguna 3 Des 2026. Sumbernya di repo `D:\automation\Video AI` (`.claude\skills\`, dipasang `_skills\pasang_skill.ps1`). Skill di repo ini memanggil `unggah-youtube` dengan nama skill, jadi skill itu harus terpasang dari `Video AI`.
 
 ## Ketergantungan di luar repo ini
-Skill di sini memakai jalur mutlak ke infrastruktur bersama di `D:\automation\Video AI\`: agen (`.claude\agents\`: penulis-naskah, penyusun-video, pengisi-suara, penata-musik, penata-sfx, pemeriksa-video), `_bersama\audio\` (musik/SFX), `_thumbnail\` (kunci gaya `--gaya teks-kinetik-3d` dan `--gaya motion-desain` tetap memakai nama lama mesin itu), `_youtube\` (uploader), `_elevenlabs\api_key.txt` (kunci **tidak** ada di repo), dan hasilnya di `Video AI\Hasil Video\<folder visual>\` (nama folder hasil lama tidak diganti). Folder `topik\` di tiap skill adalah salinan `Video AI\_bersama\topik\` (tidak lagi disinkronkan otomatis sejak pindah; salin ulang bila isi bersamanya berubah). Pustaka SFX (`sfx/`), sampul Flow, dan folder `Hasil Video` repo ini baru dipakai oleh `motion-kolase`.
+Skill di sini memakai jalur mutlak ke infrastruktur bersama di `D:\automation\Video AI\`: agen (`.claude\agents\`: penulis-naskah, penyusun-video, pengisi-suara, penata-musik, penata-sfx, pemeriksa-video), `_bersama\audio\` (musik/SFX), `_thumbnail\` (kunci gaya `--gaya teks-kinetik-3d` dan `--gaya motion-desain` tetap memakai nama lama mesin itu), `_youtube\` (uploader), `_elevenlabs\api_key.txt` (kunci **tidak** ada di repo), dan hasil semua skill di `Hasil Video\<nama skill>\` repo ini (unggah lewat `unggah-youtube` menyalin berkas ke foldernya sendiri di `Video AI\Hasil Video`). Folder `topik\` di tiap skill adalah salinan `Video AI\_bersama\topik\` (tidak lagi disinkronkan otomatis sejak pindah; salin ulang bila isi bersamanya berubah). Pustaka SFX (`sfx/`) dan sampul Flow baru dipakai oleh `motion-kolase`; folder `Hasil Video` repo ini dipakai `motion-kolase`, `motion-desain`, dan `motion-teks-3d`.
 
 Kebutuhan: Python 3.12 + Playwright (Chrome terpasang), Pillow, numpy; ffmpeg (atau `imageio_ffmpeg`) untuk klip, audio, dan `ketukan.py`; `yt-dlp` untuk `ambil_acuan.py`; Google Flow (flow-mcp) untuk gambar baru (opsional).
 

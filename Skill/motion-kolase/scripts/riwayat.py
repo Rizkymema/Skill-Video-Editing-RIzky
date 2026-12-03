@@ -5,7 +5,7 @@
   python -X utf8 riwayat.py catat <_kerja>
       Baca _kerja/konfig.js (+ naskah.txt) lalu simpan/perbarui satu baris riwayat (kunci = judul).
 
-Riwayat: Hasil Video/_seri/edit-rizky/riwayat.json (data tetap, tidak di-commit, jangan dibuang).
+Riwayat: Hasil Video/motion-kolase/riwayat.json (sejak 3 Des 2026; dulu Hasil Video/_seri/edit-rizky/riwayat.json, tetap dibaca bila berkas baru belum ada). Data tetap, tidak di-commit, jangan dibuang.
 Di naskah.txt boleh ada baris `# pola: misteri` (pola cerita, gaya.md §0.2).
 """
 import argparse, json, os, re, sys
@@ -50,13 +50,17 @@ def akar_bawaan():
 
 
 def berkas(akar):
-    d = os.path.join(akar, '_seri', 'edit-rizky')
+    # sejak 3 Des 2026 hasil + riwayat per skill: Hasil Video/<nama skill>/ (motion-kolase)
+    d = os.path.join(akar, 'motion-kolase')
     os.makedirs(d, exist_ok=True)
     return os.path.join(d, 'riwayat.json')
 
 
 def muat(akar):
     f = berkas(akar)
+    lama = os.path.join(akar, '_seri', 'edit-rizky', 'riwayat.json')   # letak sebelum 3 Des 2026
+    if not os.path.exists(f) and os.path.exists(lama):
+        f = lama
     if os.path.exists(f):
         with open(f, encoding='utf-8') as h:
             return json.load(h)

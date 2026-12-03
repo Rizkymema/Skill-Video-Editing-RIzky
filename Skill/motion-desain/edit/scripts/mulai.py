@@ -2,9 +2,9 @@
 """Langkah 1: buat folder proyek dari video mentah, baca infonya, transkrip per kata, dan lembar kontak.
 
 Pakai:
-  python mulai.py VIDEO [VIDEO ...] --nama judul-singkat [--bahasa id] [--model small] [--akar "D:/automation/Prompt Motion/Proyek"]
+  python mulai.py VIDEO [VIDEO ...] --nama judul-singkat [--bahasa id] [--model small] [--akar "D:/automation/Skill-Video-Editing-Rizky/Hasil Video/motion-desain"]
 
-Hasil di <akar>/EDIT-<nama>/:
+Hasil di <akar>/<tanggal> <nama>/ (dulu EDIT-<nama>):
   info.json       daftar sumber (id a, b, c, ...), durasi, ukuran, fps, ada audio
   transkrip.json  kata per kata {s: sumber, w: kata, a: mulai, b: selesai, p: keyakinan} + kalimat
   transkrip.txt   transkrip terbaca dengan cap waktu per kalimat dan jeda panjang (untuk menyusun potongan)
@@ -12,6 +12,7 @@ Hasil di <akar>/EDIT-<nama>/:
 Video mentah tidak disalin (cukup dirujuk), kecuali --salin.
 """
 import argparse
+import datetime as _dt
 import re
 import shutil
 from pathlib import Path
@@ -21,7 +22,8 @@ from pathlib import Path as _P
 _sys.path.insert(0, str(_P(__file__).resolve().parent))
 from umum import FFMPEG, baca_pcm, info_video, jalankan, tulis
 
-AKAR = Path("D:/automation/Prompt Motion/Proyek")
+# sejak 3 Des 2026 proyek edit video tersimpan bersama hasil skill lain: Hasil Video/<nama skill>/<tanggal> <nama>/
+AKAR = Path("D:/automation/Skill-Video-Editing-Rizky/Hasil Video/motion-desain")
 
 
 def slug(s):
@@ -69,7 +71,7 @@ def main():
     ap.add_argument("--tanpa-transkrip", action="store_true")
     a = ap.parse_args()
 
-    folder = Path(a.akar) / f"EDIT-{slug(a.nama)}"
+    folder = Path(a.akar) / f"{_dt.date.today():%Y-%m-%d} {slug(a.nama)}"
     folder.mkdir(parents=True, exist_ok=True)
     sumber, semua_kata, semua_kalimat = [], [], []
     for i, v in enumerate(a.video):

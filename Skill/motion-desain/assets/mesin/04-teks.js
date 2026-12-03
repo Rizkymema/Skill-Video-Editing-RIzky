@@ -47,13 +47,13 @@ function susunTeks(c, el, P) {
   const berat = P.berat || (el.huruf === 'mono' ? 500 : uk >= ux(54) ? G.berat.tampil : G.berat.ui);
   const dasar = { keluarga: kel, berat, mono: el.huruf === 'mono', serif: el.huruf === 'serif' };
   const maks = P._w > 0 ? P._w : (P._bw || W) * .88;
-  const kunciS = [P.teks, uk, maks, berat, tr, el.huruf].join('¦');
+  const kunciS = [P.teks, uk, maks, berat, P.beratAksen, tr, el.huruf].join('¦');
   if (el._susun && el._susunKunci === kunciS) return el._susun;
   const spasi = ukurPotong(c, ' ', hurufCSS(dasar, uk), tr);
   const baris = []; let br = { kata: [], w: 0 };
   for (const k of tokenTeks(P.teks)) {
     if (k.pisah) { baris.push(br); br = { kata: [], w: 0 }; continue; }
-    const potong = k.potong.map(p => { const f = Object.assign({}, dasar, p.f); if (p.f.serif) f.mono = false; const css = hurufCSS(f, uk); return { s: p.s, f, css, w: ukurPotong(c, p.s, css, f.serif ? 0 : tr) }; });
+    const potong = k.potong.map(p => { const f = Object.assign({}, dasar, p.f); if (p.f.serif) f.mono = false; if (p.f.aksen && P.beratAksen) f.berat = P.beratAksen; const css = hurufCSS(f, uk); return { s: p.s, f, css, w: ukurPotong(c, p.s, css, f.serif ? 0 : tr) }; });
     const kw = potong.reduce((a, p) => a + p.w, 0);
     if (br.kata.length && br.w + spasi + kw > maks) { baris.push(br); br = { kata: [], w: 0 }; }
     if (br.kata.length) br.w += spasi;

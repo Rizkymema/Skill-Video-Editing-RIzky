@@ -12,6 +12,6 @@
 Cadangan (Flow gagal / ejaan judul terus salah): mesin bersama `_thumbnail` (`D:\automation\Video AI\_thumbnail\PANDUAN.md`) dengan latar = varian Flow tanpa teks; tetap satu rasio sesuai video.
 
 ## 3. Simpan, unggah, kirim
-- Semua hasil di `D:\automation\Skill-Video-Editing-Rizky\Hasil Video\<tanggal> <Judul>\` (permintaan pengguna 28 Nov 2026): `<Judul>.mp4` + `<Judul>.html` + `sampul.jpg` + `prompt-sampul.md` + `info YouTube.md` (+ `youtube.json` bila diunggah: `"thumbnail": "sampul.jpg"`, `"channel"` pilihan Tahap 2, `categoryId` `27` atau `25`). `Hasil Video/` tidak di-commit.
+- Semua hasil di `D:\automation\Skill-Video-Editing-Rizky\Hasil Video\motion-kolase\<tanggal> <Judul>\` (permintaan pengguna 28 Nov 2026): `<Judul>.mp4` + `<Judul>.html` + `sampul.jpg` + `prompt-sampul.md` + `info YouTube.md` (+ `youtube.json` bila diunggah: `"thumbnail": "sampul.jpg"`, `"channel"` pilihan Tahap 2, `categoryId` `27` atau `25`). `Hasil Video/` tidak di-commit.
 - Unggah hanya bila dipilih: lewat skill `unggah-youtube` (skill itu menyalin berkas ke foldernya sendiri). `_kerja\` dibuang ke Recycle Bin setelah terunggah (kecuali saya bilang mau revisi/sekuel).
 - **Kiriman ke saya sesudah video jadi**: MP4 final (+ 720p) + HTML + `sampul.jpg` + di chat: 3 judul (terkuat ditandai) + deskripsi siap tempel + tagar. Di cloud: prompt sampul di chat menggantikan `sampul.jpg`.

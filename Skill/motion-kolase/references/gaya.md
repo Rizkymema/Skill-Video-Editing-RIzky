@@ -30,7 +30,7 @@ Sejak 27 Nov 2026 kartu ini menjadi bagian dari **Brief Sutradara** (`motion-sut
 Tulis 6 baris di chat dan di kepala `konfig.js`: **tema** · **pola cerita** · **2 warna aksen** · **benda khas topik** (1–2 benda bertulisan yang jadi "wajah" video, mis. struk belanja untuk harga, peta untuk perang) · **transisi tanda tangan** (satu perpindahan khas yang muncul di momen terpenting, mis. `bingkai` ke layar TV untuk topik siaran) · **beda dari video terakhir** (apa yang diganti, dari `riwayat.py lihat`). Gaya prompt Flow ikut tema (`flow.md`: `arsip`/`modern`/`gelap` + suasana tema).
 
 ### 0.4 Aturan beda dari video sebelumnya
-1. Awal Tahap 2: `python -X utf8 scripts/riwayat.py lihat` (riwayat di `Hasil Video\_seri\edit-rizky\riwayat.json`).
+1. Awal Tahap 2: `python -X utf8 scripts/riwayat.py lihat` (riwayat di `Hasil Video\motion-kolase\riwayat.json`).
 2. Jangan mengulang dari video terakhir: tema (kecuali topik menuntut; maka ganti aksen + pola latar), pola cerita, perpindahan pembuka (adegan ke-2), perpindahan penutup, transisi tanda tangan, bentuk hook (kalimat pertama), benda khas utama.
 3. Dalam satu video: satu jenis perpindahan maks 3 kali, tidak dua kali berturut-turut (cek memberi saran), ≥ 6 jenis.
 4. Variasikan juga: posisi teks (atas/tengah/bawah zona aman), gaya teks utama (`judul` · `padat` · `elegan` · `tangan`), preset kamera, warna latar pola.

@@ -1,6 +1,6 @@
 # edit.json: format lengkap
 
-Satu file per proyek (`Proyek/EDIT-<nama>/edit.json`). Semua waktu grafis, kamera, dan transisi memakai **detik video hasil** (sesudah dipotong), ambil dari `python waktu.py PROYEK` atau `kata.json`. Waktu di `potong` memakai **detik video mentah** (dari `transkrip.txt`).
+Satu file per proyek (`<proyek>/edit.json` (`Hasil Video/motion-desain/<tanggal> <nama>/`)). Semua waktu grafis, kamera, dan transisi memakai **detik video hasil** (sesudah dipotong), ambil dari `python waktu.py PROYEK` atau `kata.json`. Waktu di `potong` memakai **detik video mentah** (dari `transkrip.txt`).
 
 ## Daftar isi
 1. Kerangka
