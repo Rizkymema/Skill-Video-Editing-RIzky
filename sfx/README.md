@@ -1,6 +1,6 @@
 # Pustaka SFX Edit Rizky
 
-**Sumber utama SFX** untuk `/motion-kolase` (permintaan pengguna 28 Nov 2026: "utamakan sfx dari folder ini… yang tidak cocok cari baru di Epidemic").
+**Sumber utama SFX** untuk `/motion-explainer` (permintaan pengguna 28 Nov 2026: "utamakan sfx dari folder ini… yang tidak cocok cari baru di Epidemic").
 71 SFX Epidemic Sound: 61 dari koleksi `D:\Sound\Sound Effect` (sudah dipotong satu bunyi) + 10 unduhan baru untuk celah yang belum ada
 (hantaman bersih/gelap, glitch pendek, koin, lampu neon, saklar, roda/kaset berputar, sapuan rendah, angin).
 
@@ -19,7 +19,7 @@ sfx/
 
 ## Otomatis di mesin (tanpa menulis apa pun)
 `jalankan.py rakit` menemukan folder ini sendiri (`D:\automation\Skill-Video-Editing-Rizky\sfx`, lalu salinan terpasang
-`~/.claude/skills/motion-kolase/sfx`) dan:
+`~/.claude/skills/motion-explainer/sfx`) dan:
 1. **mengganti semua bunyi sintesis bawaan** (whoosh, swish, kertas, stempel, gulir, spidol, ketik, pop, kamera, glitch, boom/kilau, riser/cahaya, …)
    dengan berkas pustaka (kolom "Bawaan untuk"); perpindahan Kolase 1.5 punya bunyi sendiri: `sapu` → `whoosh-rendah`,
    `portal` → `whoosh-angin`, `lepas` → `kertas-geser`;
