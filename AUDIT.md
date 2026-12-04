@@ -133,14 +133,14 @@ Permintaan pengguna: kumpulkan skill di repo ini dan rapikan, **kecuali** skill 
 | Skill | Sumber utama sekarang | Asal / catatan |
 |---|---|---|
 | `motion-sutradara`, `motion-kolase` | repo ini | sejak 27 Nov 2026 |
-| `motion-desain` | repo ini | dari `Video AI\.claude\skills` (belum pernah di-commit di sana); 53 berkas, mesin 15 modul |
-| `motion-teks-3d` | repo ini | dari `Video AI\.claude\skills` (3 perubahan belum di-commit ikut terbawa); 23 berkas, Three.js |
+| `motion-desain` | repo ini | dari `Video AI\Skill` (belum pernah di-commit di sana); 53 berkas, mesin 15 modul |
+| `motion-teks-3d` | repo ini | dari `Video AI\Skill` (3 perubahan belum di-commit ikut terbawa); 23 berkas, Three.js |
 | `motion-edit-video` | repo ini | hanya ada di `~/.claude/skills`, tidak pernah ada di repo mana pun; 27 berkas |
 | `sosmed-agent` | repo ini | hanya ada di `~/.claude/skills`; 6 berkas (hanya nama bisnis publik JOHAN GARAGE dan johangarage.com) |
-| skill berkarakter: `kartun-3d`, `cerita-kartun`, `kartun-bisu`, `animasi-komik`, `film-ai`, `infografis-2d`, `video-apa-jadinya`, `motion-graphic` | `Video AI\.claude\skills` | dikecualikan atas permintaan pengguna |
-| `mekanisme-3d`, `ide-anti-tiru`, `unggah-youtube` | `Video AI\.claude\skills` | sempat dipindah lalu dikembalikan atas permintaan pengguna; SHA1 identik dengan cadangan asli dan `git status` di `Video AI` bersih untuk ketiganya |
+| skill berkarakter: `kartun-3d`, `cerita-kartun`, `kartun-bisu`, `animasi-komik`, `film-ai`, `infografis-2d`, `video-apa-jadinya`, `motion-graphic` | `Video AI\Skill` | dikecualikan atas permintaan pengguna |
+| `mekanisme-3d`, `ide-anti-tiru`, `unggah-youtube` | `Video AI\Skill` | sempat dipindah lalu dikembalikan atas permintaan pengguna; SHA1 identik dengan cadangan asli dan `git status` di `Video AI` bersih untuk ketiganya |
 
-Dilakukan: cadangan penuh (`~/.claude/skills-cadangan/2026-12-03-pindah-motion/` dan `...-pindah-sisa/`), salin + verifikasi SHA1 per berkas, hapus `motion-desain`, `motion-teks-3d` dari `Video AI\.claude\skills` (supaya `pasang_skill.ps1` di sana tidak menimpa versi baru), catatan pindah di `Video AI\README.md` + `CLAUDE.md`, `pasang.ps1` memasang keenam skill repo ini. Tidak ada berkas audio/video/gambar/kunci/`kit` CapCut di skill yang dipindah (repo ini publik; kunci ElevenLabs tetap di `Video AI\_elevenlabs\`).
+Dilakukan: cadangan penuh (`~/.claude/skills-cadangan/2026-12-03-pindah-motion/` dan `...-pindah-sisa/`), salin + verifikasi SHA1 per berkas, hapus `motion-desain`, `motion-teks-3d` dari `Video AI\Skill` (supaya `pasang_skill.ps1` di sana tidak menimpa versi baru), catatan pindah di `Video AI\README.md` + `CLAUDE.md`, `pasang.ps1` memasang keenam skill repo ini. Tidak ada berkas audio/video/gambar/kunci/`kit` CapCut di skill yang dipindah (repo ini publik; kunci ElevenLabs tetap di `Video AI\_elevenlabs\`).
 Penghapusan `motion-desain`/`motion-teks-3d` di `Video AI` belum di-commit di repo itu (`motion-teks-3d` terlacak di sana; `motion-desain` tidak pernah terlacak).
 
 **Belum diubah (sengaja)**: isi dan perilaku skill yang dipindah (jalur hasil `Video AI\Hasil Video\<skill>`, SFX lewat agen `penata-sfx`, sampul lewat `_thumbnail`); standar baru motion-kolase (pustaka `sfx/` + bunyi muncul cocok, sampul Flow, folder `Hasil Video` repo) belum diterapkan ke mereka; infrastruktur bersama di `Video AI` (agen, `_bersama`, `_thumbnail`, `_youtube` beserta token dan Task Scheduler, `_elevenlabs`) tidak dipindah; zip web `Skill video\_skill-web\` untuk skill yang pindah tidak lagi dibuat otomatis oleh `buat_zip_web.ps1`; folder `references\topik\` di skill yang pindah (salinan `Video AI\_bersama\topik`) tidak lagi disinkronkan otomatis.

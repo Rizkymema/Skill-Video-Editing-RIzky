@@ -2,7 +2,7 @@
 
 Satu sumber aturan topik untuk semua skill visual. Skill = **cara menggambar** (mesin + gaya); topik = **apa yang dibicarakan** dan aturannya. Semua skill bisa dipakai untuk semua topik.
 
-> Sumber utama: `_bersama/topik/` di root repo. Setiap skill punya salinannya di `.claude/skills/<skill>/references/topik/` (dibuat `_skills/sinkron_topik.ps1`, otomatis dijalankan `pasang_skill.ps1` dan `buat_zip_web.ps1`). Ubah **hanya** di `_bersama/topik/`, lalu jalankan sinkron.
+> Sumber utama: `_bersama/topik/` di root repo. Setiap skill punya salinannya di `Skill/<skill>/references/topik/` (dibuat `_skills/sinkron_topik.ps1`, otomatis dijalankan `pasang_skill.ps1` dan `buat_zip_web.ps1`). Ubah **hanya** di `_bersama/topik/`, lalu jalankan sinkron.
 
 ## Cara dipakai skill (Tahap 1)
 1. Tentukan kategori dari tabel di bawah; tulis di kartu ide (`Topik: kesehatan`) dan di baris status (`topik kesehatan`).
