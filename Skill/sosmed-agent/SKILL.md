@@ -20,7 +20,7 @@ Skill ini menyatukan alur kerja akun Instagram, TikTok, dan YouTube. Alasannya: 
 
 Cari berurutan dan pakai yang pertama ditemukan dan sudah terisi:
 1. `%USERPROFILE%\.claude\sosmed\voice.md`
-2. `templates\voice.md` di folder skill ini
+2. `assets\templates\voice.md` di folder skill ini
 
 Kalau belum ada atau masih kosong, jangan berhenti. Tanyakan paling banyak 3 hal dalam bentuk pilihan (target penonton, gaya bicara, hal yang dihindari), atau tawarkan menulis voice.md dari 3 caption/transkrip terbaik pengguna. Kalau pengguna ingin langsung jalan, kerjakan dengan asumsi yang kamu sebutkan eksplisit di awal jawaban.
 
@@ -109,4 +109,4 @@ Jalankan `references/qa-checklist.md` ke teks apa pun yang diberikan pengguna, l
 - `references/platform-ringkas.md`: karakter dan batas tiap platform. Baca saat adaptasi dan sebelum menyebut angka.
 - `references/format-output.md`: template keluaran tiap mode. Baca sebelum menyerahkan hasil.
 - `references/qa-checklist.md`: humanizer dan pemeriksaan akhir.
-- `templates/voice.md`: profil suara dan bisnis pengguna.
+- `assets/templates/voice.md`: profil suara dan bisnis pengguna.

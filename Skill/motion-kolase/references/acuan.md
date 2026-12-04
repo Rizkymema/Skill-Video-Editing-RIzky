@@ -2,7 +2,7 @@
 
 Sejak 20 Nov 2026 (permintaan pengguna: "setiap kali saya kirim referensi untuk visualnya dapat mengikuti juga, topik apa pun itu"). Pengguna boleh mengirim **video, gambar, tangkapan layar, atau tautan** sebagai acuan tampilan. Yang diikuti hanya **gaya** (latar, huruf, warna, bentuk kartu, gerak, ritme, bunyi). **Topik, naskah, data, dan aset tetap dari pengguna/riset**, dan tidak ada isi akun acuan yang disalin.
 
-Contoh nyata: video "AI Sebenarnya Nggak Mikir Kayak Manusia" (20 Nov 2026): versi pertama memakai tema `teknologi` (gelap biru), lalu pengguna mengirim reel editorial monokrom; hasil akhirnya `contoh/ai-mikir.*` (latar `editorial`, gaya teks `serif` + `tebal` + `sorot`, kartu putih berbayang, menu chat dan keyboard mode terang).
+Contoh nyata: video "AI Sebenarnya Nggak Mikir Kayak Manusia" (20 Nov 2026): versi pertama memakai tema `teknologi` (gelap biru), lalu pengguna mengirim reel editorial monokrom; hasil akhirnya `assets/contoh/ai-mikir.*` (latar `editorial`, gaya teks `serif` + `tebal` + `sorot`, kartu putih berbayang, menu chat dan keyboard mode terang).
 
 ## 1. Kapan berlaku
 - Pengguna melampirkan video/gambar (atau menyebut berkas di `Downloads`, folder `Video Refrensi\<akun>\`, atau tautan) dengan kata seperti "visualnya seperti ini", "gaya ini", "seperti video yang saya kirim", "acuan".
@@ -29,13 +29,13 @@ Contoh nyata: video "AI Sebenarnya Nggak Mikir Kayak Manusia" (20 Nov 2026): ver
 | teks muncul per kata saat diucapkan | `anim: 'luncur', ikut: true` |
 | kartu foto/video bersudut bulat berbayang | lapisan `gambar` + `bayangan`, atau `benda: kartu`; untuk sudut bulat persis: benda `kustom` (`K.bulat`) |
 | polaroid di tali + jepitan, foto dalam lingkaran | `benda: kartu` + `coret: 'garis'` (tali), `bingkai: { bentuk: 'bulat' }`, atau benda `kustom` |
-| UI aplikasi (chat, keyboard, notifikasi, layar HP) | `benda: hp/notif/balon`, atau benda `kustom` (contoh lengkap di `contoh/ai-mikir.konfig.js`: keyboard, menu chat, papan peluang) |
+| UI aplikasi (chat, keyboard, notifikasi, layar HP) | `benda: hp/notif/balon`, atau benda `kustom` (contoh lengkap di `assets/contoh/ai-mikir.konfig.js`: keyboard, menu chat, papan peluang) |
 | benda 3D/ikon logo | potongan Flow latar hijau, gambar kiriman pengguna, atau ubin digambar kode; logo merek **hanya dari pengguna** |
 | perpindahan (zoom tembus, geser, whip, kilat, glitch, lingkaran) | `dorong`/`tarik`/`geser`/`sentak`/`kilat`/`glitch`/`iris`/`bingkai`/`cocok` (`gaya.md` §4) |
 | adegan sela gelap (jam digital, kalimat dramatis) | satu adegan `latar: { pola: 'editorial', gelap: true }` + teks terang |
 | ritme (rata-rata bidikan dari `ringkasan.json`) | panjang adegan: ±rata-rata bidikan acuan (batas cek tetap berlaku) |
 
-Bila ciri penting tidak bisa dibuat dengan fitur yang ada: buat benda `kustom` di konfig (tanpa mengubah mesin). Bila dipakai berulang di lebih dari satu video, pindahkan ke mesin (`assets/templat.html`), catat di `mesin.md`, rakit ulang `contoh/n250` + `contoh/ai-mikir` dan `cek` BERES.
+Bila ciri penting tidak bisa dibuat dengan fitur yang ada: buat benda `kustom` di konfig (tanpa mengubah mesin). Bila dipakai berulang di lebih dari satu video, pindahkan ke mesin (`assets/templat.html`), catat di `mesin.md`, rakit ulang `assets/contoh/n250` + `assets/contoh/ai-mikir` dan `cek` BERES.
 
 ## 4. Membangun
 1. Isi bagian "Terjemahan ke mesin" di `gaya-acuan.md`, lalu tulis `konfig.js` (kepala konfig = kartu gaya acuan, bukan kartu tema).

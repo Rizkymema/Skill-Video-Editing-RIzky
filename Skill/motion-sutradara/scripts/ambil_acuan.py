@@ -9,7 +9,7 @@ Per video:
   2. <ke>/bedah/<id>/acuan/  <- motion-kolase/scripts/bedah_acuan.py (lembar bingkai, potongan, palet, ritme)
   3. <ke>/bedah/<id>/ketukan.json <- ketukan.py --potongan (BPM, persen potongan yang jatuh di ketukan)
 Lalu <ke>/ringkasan-acuan.md: satu baris per video (durasi, potongan, rata bidikan, BPM, % di ketukan, kesan, palet, caption).
-Langkah berikutnya: LIHAT semua lembar-*.jpg + potongan.jpg, lalu tulis resep dengan templat/resep-gaya.md.
+Langkah berikutnya: LIHAT semua lembar-*.jpg + potongan.jpg, lalu tulis resep dengan assets/templat/resep-gaya.md.
 """
 import json
 import subprocess
@@ -98,7 +98,7 @@ def main():
                      f"{kt.get('bpm', '-')} | {pa.get('persen_di_ketukan', '-')} | {st.get('kesan', '-')} | "
                      f"{' '.join(p['hex'] for p in (v.get('palet') or [])[:4])} | {cap} |")
         print(f'ok {mp4.stem}')
-    teks = ['# Ringkasan acuan', '', 'Lihat `bedah/<id>/acuan/lembar-*.jpg` + `potongan.jpg` sebelum menulis resep (`templat/resep-gaya.md`).', '',
+    teks = ['# Ringkasan acuan', '', 'Lihat `bedah/<id>/acuan/lembar-*.jpg` + `potongan.jpg` sebelum menulis resep (`assets/templat/resep-gaya.md`).', '',
             '| id | durasi | potongan | rata bidikan (dtk) | BPM | % potongan di ketukan | kesan | palet | caption |',
             '|---|---|---|---|---|---|---|---|---|'] + baris
     (ke / 'ringkasan-acuan.md').write_text('\n'.join(teks) + '\n', encoding='utf-8')

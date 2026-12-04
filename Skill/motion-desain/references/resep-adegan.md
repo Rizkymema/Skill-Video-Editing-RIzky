@@ -1,6 +1,6 @@
 # Resep adegan per kategori galeri
 
-Potongan KONFIG siap salin, disusun mengikuti 11 kategori prompt-motion.com. Angka waktu di dalam elemen = detik sejak elemen muncul. Semua resep sudah dipakai di `contoh/katalog-elemen.konfig.js` atau `contoh/showreel.konfig.js`.
+Potongan KONFIG siap salin, disusun mengikuti 11 kategori prompt-motion.com. Angka waktu di dalam elemen = detik sejak elemen muncul. Semua resep sudah dipakai di `assets/contoh/katalog-elemen.konfig.js` atau `assets/contoh/showreel.konfig.js`.
 
 ## Product UI
 **U1 Composer AI + ketik + kirim** (paling khas)

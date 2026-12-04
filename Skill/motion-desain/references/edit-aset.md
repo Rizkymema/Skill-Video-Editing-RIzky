@@ -1,6 +1,6 @@
 # Mode edit aset saya
 
-> **Video mentah sebagai isi utama** (talking head, vlog, rekaman layar/HP, kumpulan klip, durasi berapa pun)? Pakai jalur `edit/` (`edit/PANDUAN.md`, dulu skill `motion-edit-video`): render dari bingkai di disk, suara asli, tidak dibatasi ukuran HTML. Bagian 1 di bawah dipakai untuk klip **pendek** yang menjadi bahan adegan di dalam film motion design; bagian 2 (gambar) dan 3 (privasi) berlaku untuk keduanya.
+> **Video mentah sebagai isi utama** (talking head, vlog, rekaman layar/HP, kumpulan klip, durasi berapa pun)? Pakai jalur edit (`references/edit/PANDUAN.md`, dulu skill `motion-edit-video`): render dari bingkai di disk, suara asli, tidak dibatasi ukuran HTML. Bagian 1 di bawah dipakai untuk klip **pendek** yang menjadi bahan adegan di dalam film motion design; bagian 2 (gambar) dan 3 (privasi) berlaku untuk keduanya.
 
 Dua jenis aset: **video mentah** (talking head, vlog, rekaman HP/layar) dan **gambar** (logo, foto produk, tangkapan layar, desain). Keduanya bisa digabung dengan elemen motion dari nol.
 

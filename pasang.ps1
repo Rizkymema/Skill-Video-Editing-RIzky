@@ -32,8 +32,9 @@ foreach ($nama in $pasang) {
     $tujuan = Join-Path $skills $nama
     Copy-Item -Recurse (Join-Path $sumber $nama) $tujuan
     if ($nama -eq 'motion-kolase') {
-        Copy-Item -Recurse (Join-Path $akar 'aset') (Join-Path $tujuan 'aset')
-        if (Test-Path (Join-Path $akar 'sfx')) { Copy-Item -Recurse (Join-Path $akar 'sfx') (Join-Path $tujuan 'sfx') }   # pustaka SFX (audio tidak di git)
+        # sejak 5 Des 2026 aset + pustaka SFX masuk assets\ salinan terpasang (susunan SKILL.md + scripts\ + references\ + assets\)
+        Copy-Item -Recurse (Join-Path $akar 'aset') (Join-Path $tujuan 'assets\aset')
+        if (Test-Path (Join-Path $akar 'sfx')) { Copy-Item -Recurse (Join-Path $akar 'sfx') (Join-Path $tujuan 'assets\sfx') }   # pustaka SFX (audio tidak di git)
     }
     Get-ChildItem -Recurse $tujuan -Include '__pycache__' -Directory | Remove-Item -Recurse -Force
     Write-Output "terpasang: $tujuan"

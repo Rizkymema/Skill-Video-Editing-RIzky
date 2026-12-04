@@ -9,7 +9,7 @@ Pakai:
   --kata      waktu kata narasi ([[mulai, akhir, "kata"], ...] dari jalankan.py suara/kata): hantaman diutamakan
               di sela narasi >= 0,25 dtk supaya bunyi/potongan keras tidak menimpa kata.
   --konfig    cetak `const KETUKAN = {...}` untuk ditempel di kepala konfig.js
-              (waktu MUTLAK sejak video mulai; di dalam adegan kurangi a.mulai, lihat pustaka/audio/musik.md).
+              (waktu MUTLAK sejak video mulai; di dalam adegan kurangi a.mulai, lihat references/pustaka/audio/musik.md).
   --potongan  analisis acuan: daftar detik potongan (JSON list) atau ringkasan.json dari bedah_acuan.py;
               dicetak berapa persen potongan jatuh di ketukan / awal birama / tidak di ketukan.
   --mulai/--sampai  potong bagian musik yang dipakai (detik di berkas). Semua waktu keluaran dihitung dari --mulai.

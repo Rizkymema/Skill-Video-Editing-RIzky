@@ -18,9 +18,9 @@ Semua ada di satu file HTML mandiri: `assets/templat.html` + mesin `assets/mesin
 | `references/resep-adegan.md` | resep adegan siap pakai per kategori galeri (Product UI, Phone, Charts, Diagrams, Kinetic type, Shapes, Particles, Characters, Photos, Music, Code) |
 | `references/naskah.md` | konsep satu kalimat, shot tanda tangan, **peta ketukan** (BPM → ketukan → aksi), struktur, aturan teks layar |
 | `references/edit-aset.md` | foto/logo/tangkapan layar/desain sebagai bahan adegan, klip pendek di dalam film motion, warna merek, privasi |
-| `edit/` | **jalur edit video mentah** (dulu skill `motion-edit-video` / `video-edit-motion`, digabung 3 Des 2026): `edit/PANDUAN.md` (alur + perintah), `edit/references/` (`gaya-edit.md`, `data-edit.md` = format `edit.json`), `edit/scripts/` (`mulai`, `potong`, `waktu`, `ketukan`, `render`, `cek`, `mix`), `edit/assets/` (mesin kanvas `mesin-edit.js` + huruf). Render dari bingkai di disk lewat ffmpeg, suara asli dipertahankan, tidak dibatasi ukuran HTML |
+| `references/edit/`, `scripts/edit/`, `assets/edit/` | **jalur edit video mentah** (dulu skill `motion-edit-video` / `video-edit-motion`, digabung 3 Des 2026): `references/edit/PANDUAN.md` (alur + perintah), `references/edit/` (`gaya-edit.md`, `data-edit.md` = format `edit.json`), `scripts/edit/` (`mulai`, `potong`, `waktu`, `ketukan`, `render`, `cek`, `mix`), `assets/edit/` (mesin kanvas `mesin-edit.js` + huruf). Render dari bingkai di disk lewat ffmpeg, suara asli dipertahankan, tidak dibatasi ukuran HTML |
 | `references/kemasan.md` | judul, deskripsi, thumbnail, unggah |
-| `contoh/` | contoh teruji (konfig + catatan) |
+| `assets/contoh/` | contoh teruji (konfig + catatan) |
 | `scripts/jalankan.py` | `rakit`, `suara`, `kata`, `transkrip`, `potong`, `ketukan`, `cek`, `kontak`, `bingkai`, `thumbnail`, `ekspor` |
 
 **PC Windows ini**: alias `python` rusak. Selalu `C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -X utf8 scripts\jalankan.py …` (Playwright memakai Chrome terpasang). ffmpeg dari `imageio_ffmpeg` (sudah ada), Whisper `faster-whisper` model `small` untuk mode edit. Cloud: `python3 scripts/jalankan.py …` (aturan cloud di `CLAUDE.md`).
@@ -29,7 +29,7 @@ Semua ada di satu file HTML mandiri: `assets/templat.html` + mesin `assets/mesin
 | Mode | Kapan | Bahan |
 |---|---|---|
 | **Buat dari nol** (bawaan) | topik, produk, aplikasi, merek, angka, ide, lirik | semua digambar mesin; aset saya (logo, foto, tangkapan layar) boleh ditambahkan |
-| **Edit video mentah** (`edit/`) | saya mengirim/menyebut video mentah sebagai isi utama (talking head, vlog, rekaman HP/layar, kumpulan klip) dan minta diedit, dipotong, diberi caption, dibuang jedanya, atau dibikin Reels/Shorts/TikTok | jalur sendiri: baca `edit/PANDUAN.md` lalu `edit/references/gaya-edit.md` + `data-edit.md`; setup, pratinjau, dan serah terima ikut alur 5 tahap di bawah (klik 1 = format/gaya/musik/akhir, klik 2 = setujui pratinjau). Video mentah dari `D:\automation\Prompt Motion\Video Mentah\`; proyek edit di `Hasil Video\motion-desain\<tanggal> <nama>\` (dibuat `mulai.py`) |
+| **Edit video mentah** (`references/edit/PANDUAN.md`) | saya mengirim/menyebut video mentah sebagai isi utama (talking head, vlog, rekaman HP/layar, kumpulan klip) dan minta diedit, dipotong, diberi caption, dibuang jedanya, atau dibikin Reels/Shorts/TikTok | jalur sendiri: baca `references/edit/PANDUAN.md` lalu `references/edit/gaya-edit.md` + `data-edit.md`; setup, pratinjau, dan serah terima ikut alur 5 tahap di bawah (klik 1 = format/gaya/musik/akhir, klik 2 = setujui pratinjau). Video mentah dari `D:\automation\Prompt Motion\Video Mentah\`; proyek edit di `Hasil Video\motion-desain\<tanggal> <nama>\` (dibuat `mulai.py`) |
 | **Edit aset lain** | foto, logo, tangkapan layar, desain, atau klip **pendek** sebagai bahan di dalam film motion design yang dirancang (showreel, peluncuran produk, demo UI) | mesin utama: `rakit --gambar` / `--klip`, `jalankan.py potong` bila klipnya perlu dipotong. Detail `references/edit-aset.md` |
 Mode ditebak dari pesan saya (video mentah sebagai isi utama = edit video mentah; film yang dirancang dengan bahan dari saya = edit aset lain); tanya hanya bila tidak jelas.
 
@@ -58,8 +58,8 @@ Balasan singkat: `gas`/`lanjut` = semua Rekomendasi · `full` = semua tahap tanp
 Pilihan lewat AskUserQuestion (maks. 4 pertanyaan, opsi pertama "(Rekomendasi)"); tanpa alat itu, menu teks bernomor. Bahasa Indonesia santai, singkat.
 
 ## Topik (berlaku untuk semua topik)
-- Di Tahap 1 tentukan kategori dari `topik/README.md` (tulis di brief: `Topik: teknologi`), baca `topik/<kategori>.md`; di luar daftar → `topik/umum.md`. Aturan sumber/keamanan topik menang atas gaya skill ini; `categoryId` ikut topik.
-- `topik/` adalah salinan `_bersama/topik/` (dibuat `_skills/sinkron_topik.ps1`); jangan diubah di sini.
+- Di Tahap 1 tentukan kategori dari `references/topik/README.md` (tulis di brief: `Topik: teknologi`), baca `references/topik/<kategori>.md`; di luar daftar → `references/topik/umum.md`. Aturan sumber/keamanan topik menang atas gaya skill ini; `categoryId` ikut topik.
+- `references/topik/` adalah salinan `_bersama/topik/` (dibuat `_skills/sinkron_topik.ps1`); jangan diubah di sini.
 
 ## 2. Tahap 1 — Topik (klik 1)
 1. **Tanpa brief**: tawarkan 4 konsep (judul kerja + konsep satu kalimat + shot tanda tangan + gaya). **Dengan brief/produk/URL/aset**: riset dulu (situs/landing page/README/aplikasi: copy, warna, huruf, logo, fitur nyata; angka dicek ≥ 1 sumber), lalu setup. Brief sependek "bikin video keren untuk X" tetap harus menghasilkan film kelas prompt kaya: selera ada di mesin + aturan ini, bukan di brief.

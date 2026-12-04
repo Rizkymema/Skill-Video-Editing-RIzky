@@ -17,7 +17,7 @@ Semua ada di satu file HTML mandiri (`assets/templat.html`, mesin Teks Kinetik 3
 | `references/gaya.md` | dunia (tema), ritme pergantian, kamera, gaya kata, efek, pembuka HP, kartu penutup, zona aman |
 | `references/mesin.md` | API KONFIG lengkap, klip video, ekspor hijau, `jalankan.py`, angka uji |
 | `references/kemasan.md` | judul, deskripsi, thumbnail, unggah |
-| `contoh/uang-bocor.*` | contoh teruji (18 dtk, 9:16): naskah bertanda, konfig 7 dunia + 7 efek, waktu kata Edge TTS |
+| `assets/contoh/uang-bocor.*` | contoh teruji (18 dtk, 9:16): naskah bertanda, konfig 7 dunia + 7 efek, waktu kata Edge TTS |
 | `scripts/jalankan.py` | `suara`, `kata`, `transkrip`, `rakit` (+ `--klip`), `cek`, `kontak`, `bingkai`, `thumbnail`, `ekspor` (+ `--hijau`) |
 
 **PC Windows ini**: alias `python` rusak. Selalu `C:\Users\ASUS\AppData\Local\Programs\Python\Python312\python.exe -X utf8 scripts\jalankan.py …` (Playwright memakai Chrome terpasang; klip MP4 H.264 butuh Chrome, bukan Chromium polos). Video tidak butuh ffmpeg sistem; `--klip`/`transkrip` memakai ffmpeg bawaan `imageio_ffmpeg`. Cloud: `python3 scripts/jalankan.py …` (klip otomatis WebM VP9; aturan cloud di `CLAUDE.md`).
@@ -48,9 +48,9 @@ Balasan singkat: `gas`/`lanjut` = semua Rekomendasi · `full` = semua tahap tanp
 Pilihan lewat AskUserQuestion (maks. 4 pertanyaan, opsi pertama "(Rekomendasi)"); tanpa alat itu, menu teks bernomor. Bahasa Indonesia santai, singkat.
 
 ## Topik (berlaku untuk semua topik)
-- Topik bebas. Di Tahap 1 tentukan kategori topik dari `topik/README.md` (tulis di kartu ide/brief: `Topik: kesehatan`), lalu baca `topik/<kategori>.md`. Topik di luar daftar → `topik/umum.md`.
+- Topik bebas. Di Tahap 1 tentukan kategori topik dari `references/topik/README.md` (tulis di kartu ide/brief: `Topik: kesehatan`), lalu baca `references/topik/<kategori>.md`. Topik di luar daftar → `references/topik/umum.md`.
 - Aturan file topik (sumber data, batas klaim, nada, pola hook, kategori + tag YouTube) wajib dipakai di naskah, cek, dan paket unggah. Bila bertentangan dengan gaya skill ini: aturan sumber dan keamanan dari topik menang, tampilan tetap ikut skill ini.
-- Folder `topik/` adalah salinan dari `_bersama/topik/` di repo (dibuat `_skills/sinkron_topik.ps1`); jangan diubah di sini.
+- Folder `references/topik/` adalah salinan dari `_bersama/topik/` di repo (dibuat `_skills/sinkron_topik.ps1`); jangan diubah di sini.
 
 ## 2. Tahap 1 — Topik (klik 1)
 1. **Tanpa topik**: tawarkan 4 ide (judul kerja + hook satu kalimat + kata klimaks yang bisa digambar harfiah). **Dengan topik/naskah**: langsung setup. Angka/fakta dicek cepat lewat web.
@@ -59,7 +59,7 @@ Pilihan lewat AskUserQuestion (maks. 4 pertanyaan, opsi pertama "(Rekomendasi)")
 4. **Masuk di tengah** ("lanjut <judul>"): tanpa `naskah.txt` → Tahap 2; ada `film.html` tanpa persetujuan → pratinjau + dialog Tahap 2; disetujui tanpa `ekspor\` → Tahap 3/4; ada MP4 final → Tahap 5.
 
 ## 3. Tahap 2 — Naskah + build + cek (klik 2)
-Baca `references/naskah.md`, `gaya.md`, `mesin.md`; contoh lengkap `contoh/uang-bocor.*`.
+Baca `references/naskah.md`, `gaya.md`, `mesin.md`; contoh lengkap `assets/contoh/uang-bocor.*`.
 1. **Naskah** (`naskah.md`): satu baris = satu kalimat pendek (`L01 | …`), hook ≤ 2 dtk tanpa salam, ±160–190 kata/menit, angka ditulis sebagai kata yang diucapkan. Tandai kata: `*aksen*` (warna aksen, lebih besar), `_sorot_` (kotak hitam), `^klimaks^` (raksasa + efek), `~kecil~`. Tiap 2–4 kalimat minimal satu kata bertanda; klimaks 1–3 per video.
 2. **Suara pemandu (gratis)**: `jalankan.py suara _kerja/naskah.txt _kerja/audio/edge --edge --laju=+15%` → `narasi.mp3` + `kata.json` + tempo.
    **Video bicara saya sendiri**: `jalankan.py transkrip _kerja/klip/<video> _kerja/audio/klip` → `narasi.mp3` + `kata.json` + `naskah.txt` (dari Whisper). Tambahkan penanda di naskah itu tanpa mengubah kata.
@@ -101,7 +101,7 @@ Menu penutup: **Video berikutnya (Rekomendasi)** · **Revisi** · **Versi hijau 
 
 ## 8. Jangan
 - Jangan memakai logo, nama, profil, atau lagu Slate Academy (atau kanal lain); yang ditiru hanya teknik.
-- Jangan menyunting skill lain. Fitur mesin baru ditulis di `assets/templat.html` skill ini, lalu `contoh/uang-bocor` dirakit + `cek` BERES + `kontak` dilihat + diekspor sekali, dan dicatat di `references/mesin.md`.
+- Jangan menyunting skill lain. Fitur mesin baru ditulis di `assets/templat.html` skill ini, lalu `assets/contoh/uang-bocor` dirakit + `cek` BERES + `kontak` dilihat + diekspor sekali, dan dicatat di `references/mesin.md`.
 - Jangan mengisi nama akun di layar sebelum saya memberikannya.
 - Jangan memuat apa pun dari internet di dalam HTML.
 - Jangan mengirim lebih dari MP4 final + HTML (+ hijau bila diminta) setelah video jadi.

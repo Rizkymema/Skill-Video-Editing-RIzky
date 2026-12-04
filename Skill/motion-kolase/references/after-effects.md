@@ -2,7 +2,7 @@
 
 Sumber: tutorial Vane Motion **"How to Animate VIRAL Reels in After Effects"** (YouTube `h3qSbrtT1aU`, 26 Nov 2026, 1 j 45 m). Tutorial itu membangun ulang satu reel bergaya @earn.edits tentang rencana meledakkan Bulan. Bahan bedah (tidak masuk repo): `D:\automation\Video AI\Video Refrensi\vane-motion\2026-12-01\` (`transkrip.md` per bab, `reel\` lembar bingkai reel, `ui\` tangkapan panel AE berisi angka).
 
-**Prinsip pakai** (1 Des 2026, pengguna belum memasang After Effects): semua teknik di bawah **sudah ada di mesin Kolase 1.6**, jadi cukup Claude (`/motion-kolase`). Kolom AE dipakai bila nanti menyunting di After Effects: urutan langkah + angka sama, dan `ae/RizkyKolase.jsx` memasangnya dengan satu klik. Resep gaya lengkapnya: `motion-sutradara/pustaka/style/resep/berkas-rahasia.md` (tema `berkas-rahasia`).
+**Prinsip pakai** (1 Des 2026, pengguna belum memasang After Effects): semua teknik di bawah **sudah ada di mesin Kolase 1.6**, jadi cukup Claude (`/motion-kolase`). Kolom AE dipakai bila nanti menyunting di After Effects: urutan langkah + angka sama, dan `scripts/ae/RizkyKolase.jsx` memasangnya dengan satu klik. Resep gaya lengkapnya: `motion-sutradara/pustaka/style/resep/berkas-rahasia.md` (tema `berkas-rahasia`).
 
 ## 1. Susunan proyek (cara kerja tutorial)
 | Langkah AE | Padanan di skill ini |
@@ -59,7 +59,7 @@ Sumber: tutorial Vane Motion **"How to Animate VIRAL Reels in After Effects"** (
 - `loopOut()` — ayunan kepala/lengan/lampu berulang (di mesin: `goyang`, `ayun`, osilasi rig).
 - `wiggle(5,5)` — kedip kecerahan (di mesin: `grade.kedip`).
 
-## 5. Skrip `ae/RizkyKolase.jsx` (untuk nanti, bila After Effects sudah terpasang)
+## 5. Skrip `scripts/ae/RizkyKolase.jsx` (untuk nanti, bila After Effects sudah terpasang)
 Panel satu klik yang memasang teknik di atas di komposisi aktif (sejak 1.7 juga grup **Meja kertas**: lipat sudut bergetar, getar slider, invert 1 bingkai): **Rig kamera + null**, **Tambah null bertumpuk**, **Sebar Z** (lapisan terpilih, skala dikompensasi), **Kurva AE** (Influence keluar/masuk ke keyframe terpilih), **Continuous**, **Hantam**, **Blur transisi** (di semua titik potong), **Finishing** (Lumetri + Glow + tepi kabur + lensa + kedip + grain), **Pil ungkap** (komposisi teks tahun), **Kertas terbang** (CC Cylinder + posisi), **Orient Along Path**, **Ayun loop**, **Kerucut lampu**.
 - Pasang: salin `RizkyKolase.jsx` ke `C:\Program Files\Adobe\Adobe After Effects <versi>\Support Files\Scripts\ScriptUI Panels\`, buka ulang AE, lalu **Window › RizkyKolase.jsx** (panel menempel). Tanpa menyalin: **File › Scripts › Run Script File…**.
 - **Belum diuji di After Effects** (AE belum ada di PC ini, 1 Des 2026; sintaksnya hanya dicek dengan Node). Nama properti efek ditulis dalam bahasa Inggris (AE versi Inggris); tiap langkah dibungkus try/catch dan yang gagal dilaporkan di akhir, jadi skrip tidak berhenti di tengah. Saat pertama dipakai: jalankan di proyek kosong dulu, laporkan pesan galatnya untuk diperbaiki.

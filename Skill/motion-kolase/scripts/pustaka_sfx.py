@@ -26,7 +26,7 @@ SR = 48000
 
 
 def cari_pustaka(arg=None):
-    calon = [arg, os.environ.get('EDIT_RIZKY_SFX'), r'D:\automation\Skill-Video-Editing-Rizky\sfx', AKAR_SKILL / 'sfx', AKAR_SKILL.parent.parent / 'sfx']  # terpasang: <skill>\sfx; di repo: <repo>\Skill\<skill> -> <repo>\sfx
+    calon = [arg, os.environ.get('EDIT_RIZKY_SFX'), r'D:\automation\Skill-Video-Editing-Rizky\sfx', AKAR_SKILL / 'assets' / 'sfx', AKAR_SKILL / 'sfx', AKAR_SKILL.parent.parent / 'sfx']  # terpasang: <skill>\sfx; di repo: <repo>\Skill\<skill> -> <repo>\sfx
     for c in calon:
         if c and (Path(c) / 'katalog.json').exists():
             return Path(c)

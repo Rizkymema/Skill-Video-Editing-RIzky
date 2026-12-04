@@ -1,5 +1,5 @@
 """Gambar uji prosedural (tanpa Flow, tanpa internet) untuk menguji fitur mesin: langit, bulan, bumi, roket, siluet orang, ruang lab.
-Pakai: python -X utf8 scripts/gambar_uji.py <folder gambar>   (dipakai contoh/berkas-rahasia; bukan untuk video tayang)
+Pakai: python -X utf8 scripts/gambar_uji.py <folder gambar>   (dipakai assets/contoh/berkas-rahasia; bukan untuk video tayang)
 """
 import math, random, sys
 from pathlib import Path
